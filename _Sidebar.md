@@ -29,6 +29,7 @@
 - [插件与 Marketplace](Plugins-Marketplace)
 - [Prompt context 与 Tool search](Prompt-Context)
 - [请求韧性：重试、回退模型与默认模型](Request-Resilience)
+- [Bash 沙箱](Sandbox)
 - [定时任务：Cron、/loop 与 ScheduleWakeup](Scheduled-Tasks)
 - [会话命令](Session-Commands)
 - [Skills](Skills)
@@ -37,4 +38,5 @@
 - [终端程序状态（OSC 7501）](Terminal-Status)
 - [Terminal 工具](Terminal-Tool)
 - [用量、成本与状态](Usage-And-Cost)
+- [VS Code 插件](Vscode-Extension)
 - [Dynamic Workflow](Workflows)
