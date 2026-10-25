@@ -55,4 +55,4 @@ r6 get_sandbox_dialog  error    Unsupported control request subtype: get_sandbox
 
 ---
 
-本页由 [docs/features/vscode-extension.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/vscode-extension.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/vscode-extension.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/vscode-extension.md) 自动同步，请在仓库中修改。

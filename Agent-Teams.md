@@ -53,11 +53,11 @@
 
 **2. 队友做完后会发消息回来。** 消息以 `@writer❯` 开头显示在负责人的对话里，负责人会接着处理。按 `Shift+↓` 展开成员列表，能看到每个人的状态：
 
-![负责人视角](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agent-teams-lead.png)
+![负责人视角](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agent-teams-lead.png)
 
 **3. 切过去看队友。** 在成员列表里用 `Shift+↑/↓` 选中 `@writer`，按 Enter。顶部显示 `Viewing @writer`，下面是它收到的任务和它的对话；这时输入框变成 `Message @writer…`，打字发送就是直接对它说话：
 
-![查看队友](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agent-teams-teammate.png)
+![查看队友](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agent-teams-teammate.png)
 
 **4. 回到负责人。** 用 `Shift+↑` 选中 `team-lead` 再按 Enter。查看一个空闲的队友时按 `Esc` 不会返回（`Esc` 只打断队友正在做的那一轮），官方 2.1.303 也是这样。
 
@@ -132,4 +132,4 @@
 
 ---
 
-本页由 [docs/features/agent-teams.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/agent-teams.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/agent-teams.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/agent-teams.md) 自动同步，请在仓库中修改。

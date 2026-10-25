@@ -27,7 +27,7 @@
 
 **1. 运行前确认。** Claude 写好脚本后会弹出确认框，列出流程名、说明和阶段：
 
-![运行前确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/workflows-confirm.png)
+![运行前确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/workflows-confirm.png)
 
 | 选项 | 作用 |
 | --- | --- |
@@ -52,11 +52,11 @@
 
 **3. 用 `/workflows` 看进度。** 左边是阶段，右边是当前阶段的 Agent，带模型、token、工具调用次数和耗时：
 
-![workflows 面板](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/workflows-panel.png)
+![workflows 面板](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/workflows-panel.png)
 
 选中一个阶段按 `→`（或 Enter）进入，再选一个 Agent，能看到它收到的提示、做了什么、最后的结果：
 
-![查看单个 Agent](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/workflows-agent.png)
+![查看单个 Agent](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/workflows-agent.png)
 
 **4. 结束时收到通知。** 主对话里出现一条完成通知，Claude 会根据结果继续回复；状态行变成 `done`：
 
@@ -152,7 +152,7 @@ return await agent('Summarize the findings', { label: 'summary' })
 ## 已知问题
 
 - 确认框按脚本里 `phase('…')` 出现的位置把 Agent 提示归到对应阶段；官方 2.1.303 的归类规则不同（例如两个独立的 `await agent()` 中间夹着 `phase()` 时官方都放在第 1 阶段）。每个阶段最多列 2 条，其余显示为 `+N more`，提示是变量时只计数不显示，和官方一致。
-- 实现的完整验收记录见 [生命周期验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/workflow-agent-lifecycle-validity-20261009.md)。
+- 实现的完整验收记录见 [生命周期验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/workflow-agent-lifecycle-validity-20261009.md)。
 
 ## 说明
 
@@ -160,4 +160,4 @@ return await agent('Summarize the findings', { label: 'summary' })
 
 ---
 
-本页由 [docs/features/workflows.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/workflows.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/workflows.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/workflows.md) 自动同步，请在仓库中修改。
