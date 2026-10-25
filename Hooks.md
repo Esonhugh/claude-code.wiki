@@ -45,7 +45,7 @@ exit 0
 
 **3. 效果：** `rm -rf` 被拦下，脚本写到 stderr 的那句话原样交给 Claude；编辑照常进行：
 
-![hook 拦截命令](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-run.png)
+![hook 拦截命令](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-run.png)
 
 按 `Ctrl+O` 打开详细记录，能看到编辑后跑过的 PostToolUse hook：
 
@@ -61,11 +61,11 @@ exit 0
 
 `/hooks` 列出每个事件和数量（只读；要修改请编辑 settings.json 或直接让 Claude 改）：
 
-![/hooks 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-menu.png)
+![/hooks 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-menu.png)
 
 选中事件、再选 matcher，能看到这个事件的退出码约定和具体命令来自哪个配置文件：
 
-![/hooks 详情](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-detail.png)
+![/hooks 详情](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-detail.png)
 
 ## 退出码和输出
 
@@ -149,4 +149,4 @@ exit 0
 
 ---
 
-本页由 [docs/features/hooks.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/hooks.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/hooks.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/hooks.md) 自动同步，请在仓库中修改。
