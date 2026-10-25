@@ -17,7 +17,7 @@
 
 接一个提供 40 个工具的 MCP server，然后运行 `/context`：MCP 工具一栏标着 `loaded on-demand`，它们**不占用上下文**（上方各类别里没有 MCP 这一项），只有用到时才计入：
 
-![MCP 工具按需加载](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/prompt-context-deferred.png)
+![MCP 工具按需加载](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/prompt-context-deferred.png)
 
 `/context` 上半部分的方块图是当前上下文的占用情况，右侧按类别列出：系统提示词、系统工具、skill、剩余空间、为自动压缩预留的缓冲区。想知道「为什么这次请求这么多 token」时先看这里。
 
@@ -35,8 +35,8 @@
 
 ## 说明
 
-画面来自实际运行（全屏渲染，110×40），MCP server 是测试用的小脚本（`jira_action_1` … `grafana_action_20` 共 40 个工具）；`10/1m tokens` 这行的用量来自测试用假 API 的回报值，不代表真实计数。各项优化的 token 对比数据见 [`docs/research/prompt-context-optimization.md`](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/prompt-context-optimization.md)。
+画面来自实际运行（全屏渲染，110×40），MCP server 是测试用的小脚本（`jira_action_1` … `grafana_action_20` 共 40 个工具）；`10/1m tokens` 这行的用量来自测试用假 API 的回报值，不代表真实计数。各项优化的 token 对比数据见 [`docs/research/prompt-context-optimization.md`](https://github.com/Esonhugh/claude-code/blob/master/docs/research/prompt-context-optimization.md)。
 
 ---
 
-本页由 [docs/features/prompt-context.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/prompt-context.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/prompt-context.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/prompt-context.md) 自动同步，请在仓库中修改。

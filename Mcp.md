@@ -27,7 +27,7 @@ server 有两种接法：
 
 **2. 批准。** 项目里的 server 可能执行任意代码，所以第一次打开时会问你是否启用：
 
-![批准项目 MCP server](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-approve.png)
+![批准项目 MCP server](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-approve.png)
 
 | 选项 | 效果 |
 | --- | --- |
@@ -39,19 +39,19 @@ server 有两种接法：
 
 **3. 用 `/mcp` 看状态。** 列出所有 server 和连接状态；配置里有问题的条目会在上方列出原因（这里故意放了一条类型写错的 `broken`，它被跳过，不影响 `weather`）：
 
-![/mcp 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-panel.png)
+![/mcp 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-panel.png)
 
 **4. 选中一个 server 按 `Enter`** 看详情，可以查看工具、重连、停用：
 
-![server 详情](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-detail.png)
+![server 详情](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-detail.png)
 
-![工具列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-tools.png)
+![工具列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-tools.png)
 
 **5. Claude 调用 MCP 工具时**，和其他工具一样先问你。选第 2 项以后这个工具不再询问：
 
-![调用前确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-ask.png)
+![调用前确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-ask.png)
 
-![调用结果](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-call.png)
+![调用结果](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-call.png)
 
 ## 远程 server 与登录
 
@@ -127,4 +127,4 @@ Location: /tmp/claude-0/mcpw/.mcp.json
 
 ---
 
-本页由 [docs/features/mcp.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/mcp.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/mcp.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/mcp.md) 自动同步，请在仓库中修改。
