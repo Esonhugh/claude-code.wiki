@@ -23,7 +23,7 @@ claude server --port 18765 --auth-token demo-token-123
 
 它打印连接命令，并提醒会话使用这台机器的凭据和完整权限：
 
-![server 启动](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/direct-connect-server.png)
+![server 启动](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/direct-connect-server.png)
 
 **2. 在本地连接：**
 
@@ -33,11 +33,11 @@ claude cc://127.0.0.1:18765/demo-token-123
 
 欢迎画面的目录后面写着 `in 127.0.0.1:18765`。Claude 要改文件时，权限确认出现在你这边：
 
-![权限确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/direct-connect-ask.png)
+![权限确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/direct-connect-ask.png)
 
 确认后，文件写在 **server 那台机器**上：
 
-![执行完成](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/direct-connect-done.png)
+![执行完成](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/direct-connect-done.png)
 
 **3. 不要界面，只跑一轮：**
 
@@ -101,4 +101,4 @@ SSH Remote 使用相同的本地 UI / 远端执行边界，但通过 SSH 部署 
 
 ---
 
-本页由 [docs/features/direct-connect.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/direct-connect.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/direct-connect.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/direct-connect.md) 自动同步，请在仓库中修改。
