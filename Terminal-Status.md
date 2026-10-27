@@ -29,11 +29,11 @@ OSC 7501 是一种终端协议：程序通过不可见的控制序列告诉终�
 
 **1. Claude 要跑 `touch notes.txt`，停下来等你批准。** 终端收到 `state=blocked kind=permission`，`msg` 里写着要批准什么，支持的终端可以据此在标签页上亮提示：
 
-![等待批准](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-status-blocked.png)
+![等待批准](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-status-blocked.png)
 
 **2. 批准后继续执行，这一轮结束时上报 `done`。** 完成状态会一直保留，不会因为你切换窗口或按普通键就消失；退出 Claude 时再发 `state=clear` 清掉：
 
-![完成](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-status-done.png)
+![完成](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-status-done.png)
 
 ## 设置
 
@@ -57,4 +57,4 @@ OSC 7501 是一种终端协议：程序通过不可见的控制序列告诉终�
 
 ---
 
-本页由 [docs/features/terminal-status.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/terminal-status.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/terminal-status.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/terminal-status.md) 自动同步，请在仓库中修改。

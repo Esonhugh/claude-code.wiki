@@ -20,7 +20,7 @@ CLAUDE_CODE_USE_OPENAI=1 claude
 
 **2. 登录：** 输入 `/login`，选一种方式：
 
-![OpenAI 登录](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/openai-provider-login.png)
+![OpenAI 登录](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/openai-provider-login.png)
 
 | 选项 | 适合 |
 | --- | --- |
@@ -36,7 +36,7 @@ CLAUDE_CODE_USE_OPENAI=1 OPENAI_API_KEY=<your-api-key> claude
 
 **3. 选模型：** 默认 `gpt-5.6-sol`，欢迎画面会显示。`/model` 列出当前账号或网关可用的模型（下图是一个返回两个模型的兼容网关）：
 
-![OpenAI 模型列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/openai-provider-model.png)
+![OpenAI 模型列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/openai-provider-model.png)
 
 面板标题是 `Switch between OpenAI models…`。默认模型不在网关返回的列表里时，列表顶部会多一行 `Default (<模型名>)`，标为当前模型。
 
@@ -154,4 +154,4 @@ OpenAI 给网络安全类工作提供了单独的访问档位（Daybreak）。�
 
 ---
 
-本页由 [docs/features/openai-provider.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/openai-provider.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/openai-provider.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/openai-provider.md) 自动同步，请在仓库中修改。

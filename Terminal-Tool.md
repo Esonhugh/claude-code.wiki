@@ -12,27 +12,27 @@ Terminal 工具给 Claude 一个**一直开着的终端**（PTY）：它可以�
 
 **1. Claude 打开一个终端。** 启动程序（这里是 `python3 -q`）和跑 Bash 命令一样要你批准：
 
-![启动前确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-approve.png)
+![启动前确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-approve.png)
 
 **2. 终端在后台运行。** 回合结束时显示 `1 Terminal still running`，底部多出 `1 Terminal · ↓ to manage`：
 
-![后台运行中](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-running.png)
+![后台运行中](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-running.png)
 
 **3. Claude 往终端里输入。** 每次按回车提交一行时，这一整行也会按 Bash 规则检查；不想每行都问，可选第 2 项，本项目内不再询问 Terminal：
 
-![输入一行](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-sendkeys.png)
+![输入一行](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-sendkeys.png)
 
 **4. Claude 查看屏幕。** `capture-pane` 读取当前画面，结果以方框显示在对话里，只显示有内容的行：
 
-![读取屏幕](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-capture.png)
+![读取屏幕](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-capture.png)
 
 **5. 你也可以看。** 按 `↓` 选中任务栏，`Enter` 打开 Terminal details：上面是命令、参数、工作目录，下面是最近的屏幕内容（窗口矮时只保留最新的几行）。`Esc` 返回：
 
-![Terminal details](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-details.png)
+![Terminal details](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-details.png)
 
 **6. 用完退出。** Claude 发 `Ctrl+D`（或 `kill-pane`）后，进程结束，对话里出现一次 `Terminal term-1 completed`，最终输出会被保留：
 
-![结束通知](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/terminal-tool-completed.png)
+![结束通知](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/terminal-tool-completed.png)
 
 ## Claude 能做的操作
 
@@ -79,4 +79,4 @@ Terminal 工具给 Claude 一个**一直开着的终端**（PTY）：它可以�
 
 ---
 
-本页由 [docs/features/terminal-tool.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/terminal-tool.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/terminal-tool.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/terminal-tool.md) 自动同步，请在仓库中修改。
