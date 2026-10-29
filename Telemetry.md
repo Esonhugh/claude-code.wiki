@@ -12,7 +12,7 @@
 
 不做任何设置时，`/feedback` 这个命令不存在，输入后显示 `Unknown skill: feedback`：
 
-![默认关闭](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/telemetry-feedback-off.png)
+![默认关闭](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/telemetry-feedback-off.png)
 
 ## 打开 Anthropic 遥测
 
@@ -22,7 +22,7 @@ CLAUDE_CODE_ENABLE_ANTHROPIC_TELEMETRY=1 claude
 
 打开后 `/feedback` 才会出现，可以填写问题描述并上传：
 
-![打开后可用的 /feedback](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/telemetry-feedback-on.png)
+![打开后可用的 /feedback](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/telemetry-feedback-on.png)
 
 但即使设了这个变量，遇到下面任一情况仍然**保持关闭**：
 
@@ -63,4 +63,4 @@ CLAUDE_CODE_ENABLE_ANTHROPIC_TELEMETRY=1 claude
 
 ---
 
-本页由 [docs/features/telemetry.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/telemetry.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/telemetry.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/telemetry.md) 自动同步，请在仓库中修改。
