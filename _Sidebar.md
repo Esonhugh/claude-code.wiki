@@ -39,5 +39,6 @@
 - [Terminal 工具](Terminal-Tool)
 - [用量、成本与状态](Usage-And-Cost)
 - [VS Code 插件](Vscode-Extension)
+- [Claude Web 项目：协调者与任务](Web-Projects)
 - [Claude Web（本地网页界面）](Web-Ui)
 - [Dynamic Workflow](Workflows)
