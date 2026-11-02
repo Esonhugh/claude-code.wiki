@@ -12,17 +12,17 @@ Monitor 工具让 Claude 在后台跑一条命令（例如 `tail -f app.log | gr
 
 **1. 让 Claude 开始盯。** 比如说「盯着 app.log，有 ERROR 就告诉我」。Claude 启动 Monitor，回执显示任务 ID 和到期时间（默认 5 分钟），底部出现 `1 monitor · ↓ to manage`：
 
-![开始监视](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/monitor-tool-started.png)
+![开始监视](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/monitor-tool-started.png)
 
 命令和 Bash 一样走权限检查；这里的 `tail` 和 `grep` 是只读命令，所以直接放行。
 
 **2. 有新内容时 Claude 被叫醒。** 日志里写入两条 ERROR，对话里各出现一条 `Monitor event: <这一行内容> · <监视描述>`，Claude 接着处理（200 毫秒内的多行会合并成一次）：
 
-![收到事件](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/monitor-tool-event.png)
+![收到事件](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/monitor-tool-event.png)
 
 **3. 查看和停止。** 按 `↓` 选中任务栏，`Enter` 打开 Monitor details，能看到命令、已运行时间和最近的输出；按 `x` 停止监视，`Esc` 关闭：
 
-![Monitor details](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/monitor-tool-details.png)
+![Monitor details](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/monitor-tool-details.png)
 
 命令自己结束（例如进程退出）时，对话里会出现一次 `Monitor "…" stream ended`。
 
@@ -61,4 +61,4 @@ Monitor 工具让 Claude 在后台跑一条命令（例如 `tail -f app.log | gr
 
 ---
 
-本页由 [docs/features/monitor-tool.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/monitor-tool.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/monitor-tool.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/monitor-tool.md) 自动同步，请在仓库中修改。
