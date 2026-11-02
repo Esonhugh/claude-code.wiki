@@ -63,4 +63,4 @@
 
 ---
 
-本页由 [docs/features/codex-apps.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/codex-apps.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/codex-apps.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/codex-apps.md) 自动同步，请在仓库中修改。
