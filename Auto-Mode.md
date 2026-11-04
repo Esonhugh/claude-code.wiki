@@ -20,11 +20,11 @@
 
 **2. 正常下指令。** 下图中，`git log` 被分类器判为只读，直接执行；`git push` 被判为有风险，被拒绝，底部提示 `bash denied by auto mode · /permissions`：
 
-![自动模式放行与拦截](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/auto-mode-run.png)
+![自动模式放行与拦截](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/auto-mode-run.png)
 
 **3. 觉得拦错了，手动放行。** 输入 `/permissions`，第一个分页「Recently denied」列出最近被拒的操作。选中后按 `Enter` 放行，或按 `r` 放行并让 Claude 重试；按 `Esc` 关闭时生效：
 
-![最近被拒列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/auto-mode-denied.png)
+![最近被拒列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/auto-mode-denied.png)
 
 按 `r` 后关闭，Claude 会收到一句「Permission granted for: push. You may now retry this command if you would like.」，由它决定是否重跑。
 
@@ -34,11 +34,11 @@
 
 **1.** `/permissions` 里按 `→` 切到「Auto mode」分页，能看到当前规则；第 1 项是「Add auto mode rule…」：
 
-![Auto mode 分页](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/auto-mode-rules.png)
+![Auto mode 分页](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/auto-mode-rules.png)
 
 **2.** 选「Add auto mode rule…」，先选规则类型：
 
-![选择规则类型](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/auto-mode-kind.png)
+![选择规则类型](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/auto-mode-kind.png)
 
 | 类型 | 含义 |
 | --- | --- |
@@ -49,7 +49,7 @@
 
 **3.** 用一句话写规则，开头加个简短标签更容易管理，按 `Enter` 保存：
 
-![输入规则](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/auto-mode-add.png)
+![输入规则](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/auto-mode-add.png)
 
 规则写进**用户设置** `~/.claude/settings.json`，`"$defaults"` 会自动加在最前面，表示保留内置规则：
 
@@ -107,4 +107,4 @@
 
 ---
 
-本页由 [docs/features/auto-mode.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/auto-mode.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/auto-mode.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/auto-mode.md) 自动同步，请在仓库中修改。

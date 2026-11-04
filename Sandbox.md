@@ -24,7 +24,7 @@ sudo apt install bubblewrap socat
 
 **1. 打开沙箱。** 输入 `/sandbox`，第一页选模式：
 
-![/sandbox 模式选择](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/sandbox-mode.png)
+![/sandbox 模式选择](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/sandbox-mode.png)
 
 | 模式 | 效果 |
 | --- | --- |
@@ -47,15 +47,15 @@ sudo apt install bubblewrap socat
 
 **2. 看它挡住了什么。** 下图用上面的设置：写项目里的 `notes.txt` 成功，写项目外的 `/opt/sbdemo/outside.txt` 被拒；外面设了 `DEMO_TOKEN=abc123`，沙箱里读到的是空值：
 
-![文件写入被拦、环境变量被清空](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/sandbox-run.png)
+![文件写入被拦、环境变量被清空](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/sandbox-run.png)
 
 **3. Claude 想跳出沙箱时会问你。** Claude 可以在命令上标记「不用沙箱」（`dangerouslyDisableSandbox`），这时标题变成 `Bash command (unsandboxed)`，即使开了 auto-allow 也要你点头：
 
-![跳出沙箱的确认框](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/sandbox-unsandboxed.png)
+![跳出沙箱的确认框](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/sandbox-unsandboxed.png)
 
 **4. 连没登记的域名也会问你。** `curl https://example.com` 时，example.com 不在 `allowedDomains` 里，弹出 `Network request outside of sandbox`：
 
-![网络请求确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/sandbox-network.png)
+![网络请求确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/sandbox-network.png)
 
 选 2 会把这个域名记下来，以后不再问；选 3 拒绝，命令收到 `CONNECT tunnel failed, response 403`。
 
@@ -118,4 +118,4 @@ sudo apt install bubblewrap socat
 
 ---
 
-本页由 [docs/features/sandbox.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/sandbox.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/sandbox.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/sandbox.md) 自动同步，请在仓库中修改。

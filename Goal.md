@@ -20,17 +20,17 @@
 
 Claude 开始工作。每轮结束时如果判断还没达成，会显示 `Goal not yet met… continuing`，然后自动继续：
 
-![未达成，继续](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/goal-continuing.png)
+![未达成，继续](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/goal-continuing.png)
 
 为了防止死循环，**连续 9 次**没达成就强制结束本轮，并提示可用 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 调大上限。目标仍然保留，你补充信息后它会接着检查。
 
 **2. 达成时**显示 `✔ Goal achieved`，括号里是耗时、轮数和 token；按 `ctrl+o` 能看到判断依据（`Reason: …`，会引用对话里的证据）：
 
-![达成](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/goal-achieved.png)
+![达成](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/goal-achieved.png)
 
 **3. 随时查看：** 单独输入 `/goal` 打开状态视图，显示目标、状态、耗时、轮数、token 和最近一次检查的原因：
 
-![状态视图](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/goal-status.png)
+![状态视图](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/goal-status.png)
 
 **4. 提前取消：** `/goal clear`。
 
@@ -71,4 +71,4 @@ Claude 开始工作。每轮结束时如果判断还没达成，会显示 `Goal 
 
 ---
 
-本页由 [docs/features/goal.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/goal.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/goal.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/goal.md) 自动同步，请在仓库中修改。

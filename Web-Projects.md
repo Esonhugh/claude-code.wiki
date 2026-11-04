@@ -18,23 +18,23 @@
 
 **第 1 步：新建项目。** 左侧栏“项目”标题旁点 `+`，填名称、工作目录、项目说明（每轮都发给协调者）和任务默认模型和思考强度（协调者派任务时没指定模型就用这个；“继承”表示和协调者一样，菜单里列出协调者当前的模型和它支持的思考强度档位；菜单和会话的模型菜单一致，网关发现的模型也在里面，用 ChatGPT 账号登录时还有 Daybreak 行）。目录第一次使用时会先问你是否信任它。
 
-![新建项目](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-new.png)
+![新建项目](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-new.png)
 
 **第 2 步：告诉协调者要做什么。** 点左侧的项目进入项目视图：中间是协调者会话，右边是任务列表。在中间的输入框里说要做的事，协调者回复后，派出的每个任务显示成一行“↳ 交给 @任务”，@ 标签前的圆点是任务状态（悬停看任务卡片，点开进入任务）；任务结束时中间插一行“任务「…」已完成 · 耗时”或“已停止”，协调者照常回复。顶栏显示项目名、协调中 / 空闲、目录和 ⚙ 项目设置。
 
-![项目视图](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-view.png)
+![项目视图](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-view.png)
 
 右边的任务列表分三组：**等你处理**（等你确认、待审阅）、**运行中**、**已结束**。每张卡片是标题、一行摘要和“模型 · 耗时 · tokens · 最近的工具”（没有 tokens 时不显示；服务重启后恢复的任务，耗时接着之前的累加）。顶部是任务数和运行中的数量，右上角两个按钮打开看板和展开右栏。
 
 **第 3 步：处理一个任务。** 点任务（右边或中间的卡片都行）换成这个任务的对话：顶部是“任务 › 标题”和操作按钮（✓ 标记完成、■ 停止、⤢ 展开、× 关闭），下面是协调者派的任务说明和 worker 的过程。worker 要运行命令时，审批卡片出现在这个任务的输入框上方，按键和普通会话一样（`1`–`3`、`↑` `↓` + `Enter`、`Esc` 拒绝）。
 
-![任务对话与审批](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-task.png)
+![任务对话与审批](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-task.png)
 
 任务的输入框直接发给这个 worker：运行中的任务在下一个工具间隙收到；已结束的任务带着原有上下文恢复运行，服务重启以后也能恢复。发出的消息立即显示在任务对话里，协调者用 SendMessage 发给任务的消息也显示在这里（只显示一次）。协调者的输入框里输入 `@` 也能选一个任务直接发给它。worker 做完交回的结果按报告显示。输入框右下角的模型按钮是这个任务的：已结束的任务换了以后从下一条消息起生效；运行中的任务也可以先选好，下一次恢复时生效。左下角的权限模式是整个项目的，中间和右边同时变。
 
 **第 4 步：审阅和收尾。** worker 做完后任务进入“待审阅”。看过结果后点 ✓ 或在右键菜单按 `D` 标记完成。右键一个任务卡片打开菜单：
 
-![任务右键菜单](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-menu.png)
+![任务右键菜单](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-menu.png)
 
 | 菜单项 | 按键 | 作用 |
 | --- | --- | --- |
@@ -47,13 +47,13 @@
 
 **第 5 步：看板。** 任务列表右上角的看板按钮打开大弹窗，按 **运行中 / 等你确认 / 待审阅 / 已结束** 四列排卡片，点卡片回到右栏的任务对话，右键菜单同上。
 
-![任务看板](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-board.png)
+![任务看板](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-board.png)
 
 ## 左侧栏里的项目
 
 项目行有任务在跑时前面是绿点，右边的数字是等你处理（等你确认 + 待审阅）的任务数，数字来自本地数据库，不用先打开项目。悬停看目录、任务数、等你处理和开始时间。
 
-![项目悬停卡片](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-projects-sidebar.png)
+![项目悬停卡片](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-projects-sidebar.png)
 
 右键项目行：
 
@@ -102,8 +102,8 @@
 
 - 协调者自己决定并行几个任务，没有上限设置。
 
-截图来自 `make build` 产出的 `./built-claude`，在 1440×900 的 Chromium（Playwright）里实际操作得到，HOME 是临时目录，模型请求打到本地脚本化的假 Messages API（同 `src/web/web.binary.test.ts`），所以协调者和 worker 的回复是预设的。设计见 [项目设计文档](https://github.com/Esonhugh/claude-code/blob/dev/docs/design/claude-web-project.md)。按步骤截图的走查见 [Claude Web 界面导览](Web-Ui-Tour#分步导览) 第 12 步。
+截图来自 `make build` 产出的 `./built-claude`，在 1440×900 的 Chromium（Playwright）里实际操作得到，HOME 是临时目录，模型请求打到本地脚本化的假 Messages API（同 `src/web/web.binary.test.ts`），所以协调者和 worker 的回复是预设的。设计见 [项目设计文档](https://github.com/Esonhugh/claude-code/blob/master/docs/design/claude-web-project.md)。按步骤截图的走查见 [Claude Web 界面导览](Web-Ui-Tour#分步导览) 第 12 步。
 
 ---
 
-本页由 [docs/features/web-projects.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/web-projects.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/web-projects.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/web-projects.md) 自动同步，请在仓库中修改。
