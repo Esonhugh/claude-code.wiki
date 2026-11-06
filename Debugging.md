@@ -16,7 +16,7 @@ claude --debug --debug-file /tmp/claude-debug.log
 
 启动时会提示 `Debug mode enabled` 和日志位置；用了 `--debug` 时，输入框右下角一直显示黄色 `Debug`，提醒你当前在调试模式：
 
-![调试模式](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/debugging-badge.png)
+![调试模式](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/debugging-badge.png)
 
 **2. 正常操作，复现问题。**
 
@@ -63,4 +63,4 @@ claude --debug --debug-file /tmp/claude-debug.log
 
 ---
 
-本页由 [docs/features/debugging.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/debugging.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/debugging.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/debugging.md) 自动同步，请在仓库中修改。
