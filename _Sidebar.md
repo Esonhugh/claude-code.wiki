@@ -7,6 +7,7 @@
 - [背景会话、daemon 与 agents 视图](Background-Sessions)
 - [自定义 UI / Branding 与 Status line](Branding)
 - [构建、发布与终端验收工具](Build-And-Release)
+- [缓存命中与用户体验基准](Cache-Benchmark)
 - [Channels](Channels)
 - [Codex Apps](Codex-Apps)
 - [自动压缩窗口](Compaction)
