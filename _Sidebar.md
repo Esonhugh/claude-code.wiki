@@ -1,5 +1,6 @@
 **[功能索引](Home)**
 
+- [Agent 基准测试套件（bench/）](Agent-Bench)
 - [Agent SDK 与 stream-json 控制协议](Agent-Sdk)
 - [Agent Teams](Agent-Teams)
 - [Agent 与后台任务](Agents)
@@ -37,7 +38,7 @@
 - [SSH Remote](Ssh-Remote)
 - [遥测与反馈](Telemetry)
 - [终端程序状态（OSC 7501）](Terminal-Status)
-- [Terminal 工具](Terminal-Tool)
+- [Tmux 工具（原 Terminal）](Terminal-Tool)
 - [用量、成本与状态](Usage-And-Cost)
 - [VS Code 插件](Vscode-Extension)
 - [Claude Web 项目：协调者与任务](Web-Projects)
