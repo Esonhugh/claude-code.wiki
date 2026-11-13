@@ -70,18 +70,18 @@ Effort 是推理強度：同一個模型，effort 越高，回答前思考得越
 
 **1. 在 `/model` 里调。** 选模型的同时，用 `←` `→` 调整下方的 effort，`Enter` 确认，保存为以后的默认值：
 
-![/model 调整 effort](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-picker.png)
+![/model 调整 effort](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-picker.png)
 
 **2. 用命令切。** `/effort <档位>` 立即生效并保存；底部会短暂显示当前档位：
 
-![/effort 命令](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-command.png)
+![/effort 命令](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-command.png)
 
 - `/effort` 不带参数：打开调节条，`←` `→` 选档位，`Tab` 开关 Ultracode，`Enter` 保存，`s` 只用于本会话；
 - `/effort auto`（或 `unset`）：清除保存的值，回到模型默认。
 
 **3. 启动时指定。** `claude --effort ultracode`。欢迎画面会写出实际发给 API 的档位（`ultracode` 显示为 `xhigh`）：
 
-![启动时指定](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-ultracode.png)
+![启动时指定](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-ultracode.png)
 
 ## 给子代理单独指定
 
@@ -133,4 +133,4 @@ Claude 调用 Agent 工具时可以按次指定 `effort`，例如让搜索类子
 
 ---
 
-本页由 [docs/features/effort.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/effort.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/effort.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/effort.md) 自动同步，请在仓库中修改。

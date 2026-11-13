@@ -46,11 +46,11 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 **1. 看现在用了多少：** 输入 `/context`。右侧列出系统提示、工具、skill、对话各占多少，`Autocompact buffer` 是为写摘要预留的空间；标题行的分母就是当前的压缩窗口：
 
-![/context](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-context.png)
+![/context](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-context.png)
 
 **2. 调整压缩窗口：** `/autocompact`（别名 `/context-window`）打开档位滑块，`←` `→` 在 `auto` 和各档位之间切换，`Enter` 应用；也可以直接 `/autocompact 200k`：
 
-![/autocompact 对话框](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-dialog.png)
+![/autocompact 对话框](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-dialog.png)
 
 ```text
 ❯ /autocompact 200k
@@ -65,7 +65,7 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 **3. 手动压缩：** `/compact` 后面可以加一句要求，告诉摘要要保留什么：
 
-![/compact](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-compact.png)
+![/compact](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-compact.png)
 
 按 `ctrl+o` 能看到完整摘要和压缩前的历史。
 
@@ -182,4 +182,4 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 ---
 
-本页由 [docs/features/compaction.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/compaction.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/compaction.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/compaction.md) 自动同步，请在仓库中修改。

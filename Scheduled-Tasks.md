@@ -62,7 +62,7 @@ Times use standard 5-field cron expressions (minute hour day month weekday) in t
 
 你也可以直接说「每天早上 9 点帮我……」，Claude 会调用 `CronCreate`。下图是一个每分钟执行的任务：创建后显示任务 ID 和频率，之后每到点出现 `Running scheduled task (时间)`，Claude 执行那段指令：
 
-![定时触发](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/scheduled-tasks-fire.png)
+![定时触发](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/scheduled-tasks-fire.png)
 
 Claude 用 `CronList` 列出、`CronDelete` 取消任务；你也可以直接让它「列出 / 取消定时任务」。
 
@@ -70,7 +70,7 @@ Claude 用 `CronList` 列出、`CronDelete` 取消任务；你也可以直接让
 
 默认任务只活在当前会话里，退出就没了。加 `durable: true` 会保存到项目的 `.claude/scheduled_tasks.json`，下次在这个项目打开 Claude 时继续生效：
 
-![durable 任务](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/scheduled-tasks-durable.png)
+![durable 任务](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/scheduled-tasks-durable.png)
 
 ```json
 {
@@ -125,4 +125,4 @@ Claude 用 `CronList` 列出、`CronDelete` 取消任务；你也可以直接让
 
 ---
 
-本页由 [docs/features/scheduled-tasks.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/scheduled-tasks.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/scheduled-tasks.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/scheduled-tasks.md) 自动同步，请在仓库中修改。
