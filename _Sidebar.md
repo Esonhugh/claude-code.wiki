@@ -10,6 +10,7 @@
 - [构建、发布与终端验收工具](Build-And-Release)
 - [缓存命中与用户体验基准](Cache-Benchmark)
 - [Channels](Channels)
+- [Code Mode（实验性）](Code-Mode)
 - [Codex Apps](Codex-Apps)
 - [自动压缩窗口](Compaction)
 - [调试日志](Debugging)
