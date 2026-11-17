@@ -49,15 +49,15 @@ In interactive sessions subagents run in the **background** by default. Built-in
 
 **1. Claude 启动子代理。** 你让 Claude 去「扫一下仓库」之类的活，它会调用 Agent 工具。主对话立刻显示 `Backgrounded agent`，底部多出一个任务列表，显示每个子代理的类型、描述、已运行时间和 token：
 
-![后台子代理](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agents-background.png)
+![后台子代理](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agents-background.png)
 
 **2. 按 `↓` 进入任务列表。** 用 `↑` `↓` 选中某个子代理：运行中的可以按 `x` 停止，已结束的按 `x` 从列表清掉；按 `Enter` 查看：
 
-![管理子代理](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agents-manage.png)
+![管理子代理](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agents-manage.png)
 
 **3. 查看子代理在做什么。** 进入后看到的是这个子代理自己的对话记录；底部输入框变成 `Message @Explore…`，可以直接给它发消息。按 `Esc` 返回主对话：
 
-![查看子代理](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agents-view.png)
+![查看子代理](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agents-view.png)
 
 **4. 子代理结束后**，主对话出现 `Agent "scan repo" completed`，Claude 会读它的报告继续工作。被你停止的显示 `was stopped`。
 
@@ -71,7 +71,7 @@ In interactive sessions subagents run in the **background** by default. Built-in
 
 它继承主对话的模型、工具和历史，在后台运行，回执显示名字和 ID 后四位：
 
-![/subtask](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/agents-subtask.png)
+![/subtask](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/agents-subtask.png)
 
 ## 定义自己的子代理
 
@@ -186,7 +186,7 @@ Review $ARGUMENTS and report concrete findings.
 - 调试日志标签：`[AgentConcurrency]`、`[AgentLifecycle]`、`[ForkMode]`、`[ConversationFork]`、`[AgentResume]`、`[AgentCancellation]`、`[SendMessage]`（用 `--debug --debug-file <path>` 打开）。
 - Mods 脚本：`$.agent.spawn()` 在全局额度不足时返回 `{ deny }`；`$.agent.list()` 显示 `running` / `waiting` / `idle`；`$.tool.call({tool: 'SendMessage', …})` 走同一续跑路径。
 - 相关测试：`src/tools/AgentTool/` 下的 `backgroundRouting`、`forkMode`、`backgroundOwner`、`AgentTool.receipt292` 测试，以及 `src/utils/forkedSkill.test.ts`。
-- 专项验收记录：[并发](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-agent-concurrency-20261007.md)、[fork 技能名额](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-fork-capacity-20261007.md)、[插件 fork](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-plugin-fork-20261007.md)、[父子任务](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-background-owner-20261007.md)、[fork 技能后台](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-fork-background-20261007.md)、[默认后台](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-agent-background-default-20261007.md)、[fork 模式](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-fork-mode-20261007.md)、[/subtask](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-subtask-20261007.md)、[同步续跑](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-inline-resume-20261007.md)、[用户停止](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-user-cancellation-20261007.md)、[SendMessage 绑定](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-sendmessage-pin-20261007.md)。
+- 专项验收记录：[并发](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-agent-concurrency-20261007.md)、[fork 技能名额](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-fork-capacity-20261007.md)、[插件 fork](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-plugin-fork-20261007.md)、[父子任务](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-background-owner-20261007.md)、[fork 技能后台](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-fork-background-20261007.md)、[默认后台](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-agent-background-default-20261007.md)、[fork 模式](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-fork-mode-20261007.md)、[/subtask](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-subtask-20261007.md)、[同步续跑](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-inline-resume-20261007.md)、[用户停止](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-user-cancellation-20261007.md)、[SendMessage 绑定](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-sendmessage-pin-20261007.md)。
 - 尚未实现：内置 `/fork`（复制整个后台会话）和 fork 指令折叠 UI。
 
 ## 说明
@@ -195,4 +195,4 @@ Review $ARGUMENTS and report concrete findings.
 
 ---
 
-本页由 [docs/features/agents.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/agents.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/agents.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/agents.md) 自动同步，请在仓库中修改。

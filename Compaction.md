@@ -46,11 +46,11 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 **1. 看现在用了多少：** 输入 `/context`。右侧列出系统提示、工具、skill、对话各占多少，`Autocompact buffer` 是为写摘要预留的空间；标题行的分母就是当前的压缩窗口：
 
-![/context](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-context.png)
+![/context](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-context.png)
 
 **2. 调整压缩窗口：** `/autocompact`（别名 `/context-window`）打开档位滑块，`←` `→` 在 `auto` 和各档位之间切换，`Enter` 应用；也可以直接 `/autocompact 200k`：
 
-![/autocompact 对话框](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-dialog.png)
+![/autocompact 对话框](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-dialog.png)
 
 ```text
 ❯ /autocompact 200k
@@ -65,7 +65,7 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 **3. 手动压缩：** `/compact` 后面可以加一句要求，告诉摘要要保留什么：
 
-![/compact](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-compact.png)
+![/compact](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-compact.png)
 
 按 `ctrl+o` 能看到完整摘要和压缩前的历史。
 
@@ -150,13 +150,13 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 打开后，手动 `/compact` 和自动压缩都按这种方式进行：
 
 - **用 OpenAI provider 时**：交给 OpenAI 服务端压缩（请求里带 `compaction_trigger`），服务端返回一段加密的压缩内容，之后的请求带着它继续，多次压缩会接上之前的压缩历史。服务端不支持时（返回 404 / 405 / 426 或 `not supported`），改走下面的方式。
-- **其他情况**：照常写摘要，但摘要后面**原样保留最近一段对话**，大约 `retainedUserMessageTokens` 个 token（默认 20000），工具调用和它的结果成对保留。超过 32000 字符的工具结果换成 `[tool output truncated during codex-style compaction]`。这种情况下压缩后默认不再重新附上文件、计划等附件（`keepPostCompactAttachments` 设为 `true` 可保留）。
+- **其他情况**：照常写摘要，并和 Codex 一样**只原样保留最近的用户消息**，从新到旧累计大约 `retainedUserMessageTokens` 个 token（默认 20000）。模型的回复、工具调用（包括 `Write` 写入的文件内容）和工具结果都不保留，交给摘要概括；放不下的那条用户消息只保留开头一段，图片等非文本内容不保留。这种情况下压缩后默认不再重新附上文件、计划等附件（`keepPostCompactAttachments` 设为 `true` 可保留）。
 - 两种情况都不走 session memory 压缩。
 
 | 配置项 | 写法 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `compact.mode` | `claude` / `codex` | `claude` | 压缩方式 |
-| `compact.codex.retainedUserMessageTokens` | 正整数 | `20000` | Codex 式压缩保留的最近对话大约多少 token |
+| `compact.codex.retainedUserMessageTokens` | 正整数 | `20000` | Codex 式压缩保留的最近用户消息大约多少 token |
 | `compact.codex.keepPostCompactAttachments` | `true` / `false` | `false` | 写摘要的那种情况下，压缩后照常重新附上最近读过的文件、计划等附件（和默认压缩一样）；OpenAI 服务端压缩不受影响 |
 
 实际效果（OpenAI provider，tmux 里对着测试用假服务运行，`compact.mode` 设为 `codex`）：
@@ -182,4 +182,4 @@ This fork lets you set that window per model: with a 1M-context model, for examp
 
 ---
 
-本页由 [docs/features/compaction.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/compaction.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/compaction.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/compaction.md) 自动同步，请在仓库中修改。
