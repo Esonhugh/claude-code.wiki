@@ -1,5 +1,6 @@
 **[功能索引](Home)**
 
+- [Advisor 顾问模型（实验性）](Advisor)
 - [Agent 基准测试套件（bench/）](Agent-Bench)
 - [Agent SDK 与 stream-json 控制协议](Agent-Sdk)
 - [Agent Teams](Agent-Teams)
