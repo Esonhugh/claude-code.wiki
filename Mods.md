@@ -120,7 +120,7 @@ Validating hooks: /tmp/claude-0/hello-mod/hooks/hooks.json
 
 **3. 加载运行。** `claude --plugin-dir ./hello-mod`。输入 `/hello` 就能补全出新命令：
 
-![自定义命令](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mods-hello.png)
+![自定义命令](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mods-hello.png)
 
 Claude 再想读 `.env` 时，会收到 `hello-mod: .env files are off limits` 的错误，转而换别的做法。
 
@@ -134,7 +134,7 @@ Claude 再想读 `.env` 时，会收到 `hello-mod: .env files are off limits` �
 
 把上下文用量画成「天气预报」，每轮更新：
 
-![状态条](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mods-band.png)
+![状态条](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mods-band.png)
 
 核心只有两步：在 `turn.complete` 时用 `$.session.usage()` 记一笔、存进 `$.state`；在 `ui.render`（`component: "AbovePrompt"`）时用 `$.ui.resolve(e)` 拿到 `Box`、`Text` 组件画出来。
 
@@ -144,11 +144,11 @@ Claude 要跑 `rm -r`、`git reset --hard`、`git clean`、`git push --force` �
 
 终端够宽（≥ 144 列，全屏渲染）时开在右侧面板，`1` / `2` 或鼠标点击选择：
 
-![右侧面板](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mods-hold-pane.png)
+![右侧面板](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mods-hold-pane.png)
 
 终端较窄时退回到输入框上方显示：
 
-![窄终端时的状态条](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mods-hold-band.png)
+![窄终端时的状态条](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mods-hold-band.png)
 
 选 Proceed 后命令照常进入权限确认；选 Cancel 则 Claude 收到「Blast Radius held this command: the user pressed Cancel. It would have: delete 3 files under build.」。
 
@@ -220,7 +220,7 @@ $ claude plugin test examples/mods/token-weather
 
 ## 本构建尚不支持的调用
 
-声明里有、但本构建没实现的调用会抛出点名错误（如 `$.audio.play is not available in this build`），不会静默成功：`$.ui.view`、`$.prompt.media`、`$.audio.play`、`$.audio.speak`、`$.session.compact`、`prompt.change` 事件、prompt 装饰的 `virtualText`。完整兼容清单见 [mods-parity.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-parity.md)。
+声明里有、但本构建没实现的调用会抛出点名错误（如 `$.audio.play is not available in this build`），不会静默成功：`$.ui.view`、`$.prompt.media`、`$.audio.play`、`$.audio.speak`、`$.session.compact`、`prompt.change` 事件、prompt 装饰的 `virtualText`。完整兼容清单见 [mods-parity.md](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-parity.md)。
 
 ## 说明
 
@@ -234,7 +234,7 @@ $ claude plugin test examples/mods/token-weather
 
 Mods 是通过 Function Hooks 扩展运行时的可信 Plugin。以下说明针对当前源码构建，不代表已发布的 `@esonhugh/claude-code` launcher 已包含这些能力。
 
-对齐目标包括官方 Mods 的函数、参数和回执、上下文传递、加载生命周期、作者测试及 UI 行为。除用户明确指定的 Privacy Mode 等差异外，现有本地行为不能自动视为例外。下文的未实现项是待完成工作；当前结果与分批修复顺序见 [兼容性清单](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-parity.md)，实际验收记录见 [mods-test.md](https://github.com/Esonhugh/claude-code/blob/dev/mods-test.md)。
+对齐目标包括官方 Mods 的函数、参数和回执、上下文传递、加载生命周期、作者测试及 UI 行为。除用户明确指定的 Privacy Mode 等差异外，现有本地行为不能自动视为例外。下文的未实现项是待完成工作；当前结果与分批修复顺序见 [兼容性清单](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-parity.md)，实际验收记录见 [mods-test.md](https://github.com/Esonhugh/claude-code/blob/master/mods-test.md)。
 
 当前 Mods/API 支持基线为官方 **2.1.303**：作者声明直接采用 2.1.303 原生制品内的完整声明体，不再叠加 2.1.295 Button children 投影；已提交的 Button、Pane 和内置 diff 专项保留其固定 **2.1.295** 来源，终端 OSC 7501 专项使用 **2.1.296**。这些专项不表示全部 UI 已完成迁移。声明列出但本构建未实现的调用会以点名该调用的运行时错误拒绝，不会静默成功：
 
@@ -252,7 +252,7 @@ Mods 是通过 Function Hooks 扩展运行时的可信 Plugin。以下说明针�
 
 按钮移动或终端 resize 时，静止指针下的 hover 会在绘制后重新命中；为防止 hover 样式反复改变自身布局，连续四次变化后暂停跟随 1000ms，新的鼠标移动立即恢复。同一 Text 内两侧均有字符的空格仍属于该文本，跨 Text 或外侧的空白按空白处理。上述策略来自固定官方 2.1.295 的 Ink 实现，不新增 Mods 作者参数。专项脚本同时检查按钮在静止指针下移出/移回、两次额外 resize 的实际反色样式和关闭重开；可见 absolute 子树可以在父框之外命中，hidden/scroll 按对应轴裁剪；真实布局、重挂载与 hover 回归入口为 `bun test ./src/ink/hoverFollowsPaint295.test.tsx ./src/ink/hit-testAbsolute295.test.tsx`。
 
-本批可重复终端脚本为 `bun scripts/validate-mods-button295.mjs --binary /absolute/built-claude --binary-sha256 SHA256 --evidence-root /private/tmp/claude-test/new-button-run`。先运行 `make build`，传入该新产物的 SHA-256；证据目录必须不存在。脚本使用隔离配置、dummy credential、关闭的 loopback provider 和私有 tmux，验证子文本绘制、重绘中的 press、重复 Enter、单次发送 Tab+Enter、两次实际 resize、子文本鼠标点击、Tab 到关闭位置及 Shift+Tab 返回，再完成关闭/重开。七次观察同时核对焦点与 hover 样式。Pane 的 Tab/Shift+Tab 依次访问作者控件、其他 Pane 标签及关闭位置；Enter 激活关闭或切换，保留 Pane 持键。无溢出时上下键循环作者控件，有溢出时优先滚动，Input/Select 先处理自己的编辑键。鼠标按 RenderElement Button 只激活按钮，保留原 custom keyboard focus；标签样式同时响应显示状态、键盘持有和 hover。类型、回归与验收边界见 [Pane 焦点记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-pane-focus295-20261009.md)。两种模式都核对实际 child 的零退出码、reap、EOF、无清理信号/错误及原关闭身份。默认 local 模式还要求原生逐帧与 resize 证据通过，不能只靠 pane 文本；官方对照加 `--mode official`，只报告行为验收。两种模式均不宣称完整 input owner、调度时序或 Mods 发布通过。覆盖边界和回归入口见 [Button 与鼠标验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-button-295-validity-20261009.md)。
+本批可重复终端脚本为 `bun scripts/validate-mods-button295.mjs --binary /absolute/built-claude --binary-sha256 SHA256 --evidence-root /private/tmp/claude-test/new-button-run`。先运行 `make build`，传入该新产物的 SHA-256；证据目录必须不存在。脚本使用隔离配置、dummy credential、关闭的 loopback provider 和私有 tmux，验证子文本绘制、重绘中的 press、重复 Enter、单次发送 Tab+Enter、两次实际 resize、子文本鼠标点击、Tab 到关闭位置及 Shift+Tab 返回，再完成关闭/重开。七次观察同时核对焦点与 hover 样式。Pane 的 Tab/Shift+Tab 依次访问作者控件、其他 Pane 标签及关闭位置；Enter 激活关闭或切换，保留 Pane 持键。无溢出时上下键循环作者控件，有溢出时优先滚动，Input/Select 先处理自己的编辑键。鼠标按 RenderElement Button 只激活按钮，保留原 custom keyboard focus；标签样式同时响应显示状态、键盘持有和 hover。类型、回归与验收边界见 [Pane 焦点记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-pane-focus295-20261009.md)。两种模式都核对实际 child 的零退出码、reap、EOF、无清理信号/错误及原关闭身份。默认 local 模式还要求原生逐帧与 resize 证据通过，不能只靠 pane 文本；官方对照加 `--mode official`，只报告行为验收。两种模式均不宣称完整 input owner、调度时序或 Mods 发布通过。覆盖边界和回归入口见 [Button 与鼠标验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-button-295-validity-20261009.md)。
 
 最小目录为 `.claude-plugin/plugin.json`、`hooks/hooks.json` 和 `hooks/register.ts`。Manifest 使用普通 Plugin 的 `name`、`version`、`description`；在 `hooks/hooks.json` 声明入口（路径相对此文件）：
 
@@ -266,7 +266,7 @@ Mods 是通过 Function Hooks 扩展运行时的可信 Plugin。以下说明针�
 
 十组真实 CLI 场景已核对上述模块准入、hook 回执及越界/符号链接拒绝；完整 `hooks.json`、Mods 和 UI 兼容仍待验收。回归入口为 `bun test ./src/utils/plugins/pluginModules.test.ts`、`bun test ./src/utils/plugins/validatePlugin.test.ts` 和 `bun test ./src/services/mods/plugins.test.ts`，分别运行。
 
-`register.ts` 导出 `register` 函数，可使用 `import type { Register } from 'claude-code'` 配合本次构建自动生成的类型。模块支持受限的静态相对导入；使用单入口，不假设支持动态导入、任意 npm/native 模块或 Node 全局对象。完整布局和示例见[研究报告](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/claude-mods.md#73-最小示例)。例如在会话开始时注册一条本地命令：
+`register.ts` 导出 `register` 函数，可使用 `import type { Register } from 'claude-code'` 配合本次构建自动生成的类型。模块支持受限的静态相对导入；使用单入口，不假设支持动态导入、任意 npm/native 模块或 Node 全局对象。完整布局和示例见[研究报告](https://github.com/Esonhugh/claude-code/blob/master/docs/research/claude-mods.md#73-最小示例)。例如在会话开始时注册一条本地命令：
 
 ```ts
 import type { Register } from 'claude-code'
@@ -292,7 +292,7 @@ export const register: Register = on => {
 
 作者主声明采用官方 2.1.303 原生制品内的完整声明体作为基线：585 个主模块导出、52 个 testing 导出，以及完整事件、操作和全局定义，Button children 已由该声明体原生提供；资产摘要在生成前校验。生成文件头仍记录本地引擎版本，不把声明来源版本当作引擎版本。加载会生成三个基础类型根，并加入启用的直接和间接依赖插件在 manifest `types` 中声明的契约；依赖可不含 hooks。没有 `jsconfig.json` 或自定义根 `tsconfig.json` 时，还会创建插件根目录的 `tsconfig.json`，指向 `.claude-plugin/types/tsconfig.json`。已有根配置保持原样。
 
-新增的 `PromptAutocompleteInput/Result/Suggestion`、`ModelTextBlock/ModelCompleteInput` 和 `AgentSpawnInput.workflow` 定义均来自官方原文；2.1.301 起 `HookFailure` 只有 `throw`/`timeout`，`.catch` 只在 hook 自身抛错或超时时运行，hook 自身调用之下触发的事件跳过该 hook 且不询问其 `.catch`。它们的运行时生产、分发和上下文仍须按功能验收；声明增量的历史差异见[声明专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-declarations-292-20261007.md)，本批 prompt.autocomplete 的实际实现与有限验收见[编辑和焦点专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-remote-composer-292-20261008.md)，不能仅凭类型检查通过推断其他功能支持。
+新增的 `PromptAutocompleteInput/Result/Suggestion`、`ModelTextBlock/ModelCompleteInput` 和 `AgentSpawnInput.workflow` 定义均来自官方原文；2.1.301 起 `HookFailure` 只有 `throw`/`timeout`，`.catch` 只在 hook 自身抛错或超时时运行，hook 自身调用之下触发的事件跳过该 hook 且不询问其 `.catch`。它们的运行时生产、分发和上下文仍须按功能验收；声明增量的历史差异见[声明专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-declarations-292-20261007.md)，本批 prompt.autocomplete 的实际实现与有限验收见[编辑和焦点专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-remote-composer-292-20261008.md)，不能仅凭类型检查通过推断其他功能支持。
 
 依赖插件在自己的 `.claude-plugin/plugin.json` 中设置 `"types": "./types/index.d.ts"`，使用方在 `"dependencies": ["shared-state"]` 中声明它；普通来源的裸名称继承 marketplace，inline 等会话来源按名称查找。同名 inline 插件也可满足带 marketplace 的依赖。生成目录内优先链接依赖的真实契约文件；链接失败时只复制不超过 256 KiB 的普通文件，并去掉 BOM。契约必须留在依赖插件的真实目录内。
 
@@ -319,7 +319,7 @@ bun ./node_modules/typescript/bin/tsc -p /absolute/path/to/my-mod/tsconfig.json 
 | `session.append` | 已接入交互 REPL、headless 与工具结果路径：插件只能追加 text 块；system 行只能有一个 text 块；user 行作为 meta 行写入。完整 door 矩阵仍待逐项验收。 |
 | `audio.play` / `audio.speak` / 交互式 `session.compact` | 本构建未实现，调用时以 `$.<call> is not available in this build` 拒绝（见上文）。 |
 
-`prompt.mention` 已在 `@` 路径读取前触发：hook 可返回 `{ type: 'file' | 'already_read_file' | 'pdf_reference' | null, context? }` 或 `{ deny }`；`tool.check` 的 `ceiling` 由引擎设置，hook 返回的 `ceiling` 会被丢弃。server-tool 记录的宿主流程仍需继续对齐。依赖契约的直接和间接类型根已接入，详见上文的作者项目生成规则。[Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 说明接口与事件；版本冲突时以固定版本实际生成的声明及实测行为为准。历史生命周期审查见[实现审查](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-implementation-audit-20261007.md)。
+`prompt.mention` 已在 `@` 路径读取前触发：hook 可返回 `{ type: 'file' | 'already_read_file' | 'pdf_reference' | null, context? }` 或 `{ deny }`；`tool.check` 的 `ceiling` 由引擎设置，hook 返回的 `ceiling` 会被丢弃。server-tool 记录的宿主流程仍需继续对齐。依赖契约的直接和间接类型根已接入，详见上文的作者项目生成规则。[Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 说明接口与事件；版本冲突时以固定版本实际生成的声明及实测行为为准。历史生命周期审查见[实现审查](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-implementation-audit-20261007.md)。
 
 `$.process.spawn(request)` 已接通真实子进程与流式 middleware。它同步返回 `HookStream`，不是 Promise；request 仅有 argv/cwd/env/input。公开结果是 `{code,signal}`，hook 的 `next(e).result` 是 `{value:{code,signal}}` 或 `{deny}`：
 
@@ -339,11 +339,11 @@ export function register(on) {
 }
 ```
 
-块使用 `{stream:'stdout'|'stderr',text}`，以 UTF-8 解码，不承诺两根管道的相互顺序。spawn 没有输出截断或 timeoutMs；积压超过 1 MiB 字符时暂停读取。结束消费、真实取消、钩子超时及模块卸载会停止归属该操作的孩子，正常 hook 返回可继续保有已启动流。process.spawn 普通 hook 的自身预算按块重置，catch 共用一段 1000ms 恢复预算。首次拉取前 return 不启动孩子、result pending；结束已读块的流会拒绝未完成结果；关闭仍在等待的拉取按官方语义完成该拉取与结果。复现见[流与验收专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-process-spawn-validity-293-20261008.md)。
+块使用 `{stream:'stdout'|'stderr',text}`，以 UTF-8 解码，不承诺两根管道的相互顺序。spawn 没有输出截断或 timeoutMs；积压超过 1 MiB 字符时暂停读取。结束消费、真实取消、钩子超时及模块卸载会停止归属该操作的孩子，正常 hook 返回可继续保有已启动流。process.spawn 普通 hook 的自身预算按块重置，catch 共用一段 1000ms 恢复预算。首次拉取前 return 不启动孩子、result pending；结束已读块的流会拒绝未完成结果；关闭仍在等待的拉取按官方语义完成该拉取与结果。复现见[流与验收专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-process-spawn-validity-293-20261008.md)。
 
 插件测试工具同样同步返回流，但测试主体读取 wrapped receipt，插件和测试 hook 的公开方法读取 raw receipt。测试底层需由 `on('process.spawn', async function* ...)` 应答，无 stub 时明确拒绝，不启动真实孩子。完整 gate 根据源码强制加入 mods-process-spawn，用新 binary 的真实作者命令检查八个 CLI 契约，重核关闭收据、原始日志、孩子副作用与 binary 身份；完整 Mods/UI 与发布仍需独立验收。
 
-Native36 完整门禁正常结束：30项 / 24通过 / 6失败，overall failed。新增 mods-process-spawn 通过实际八项作者 CLI 契约和最终关闭原件重查；其余失败为 builtin-mods、code-review、terminal-canonical-diff、terminal-interaction、workflow、workflow-retry-partial-failure。 本批14文件回归746通过、7项原有skip、0失败；私有合并快照另有44项通过。构建、release-check及默认验收回归均通过，仍不代表完整Mods/UI或发布通过。完整源码身份与原件摘要见[流与验收专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-process-spawn-validity-293-20261008.md)。
+Native36 完整门禁正常结束：30项 / 24通过 / 6失败，overall failed。新增 mods-process-spawn 通过实际八项作者 CLI 契约和最终关闭原件重查；其余失败为 builtin-mods、code-review、terminal-canonical-diff、terminal-interaction、workflow、workflow-retry-partial-failure。 本批14文件回归746通过、7项原有skip、0失败；私有合并快照另有44项通过。构建、release-check及默认验收回归均通过，仍不代表完整Mods/UI或发布通过。完整源码身份与原件摘要见[流与验收专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-process-spawn-validity-293-20261008.md)。
 
 `plugin validate` 校验 manifest、hook module、依赖、类型契约和 state 读写；`plugin test` 运行 `tests/` 中导入 `claude-code/testing` 的隔离作者测试。会话内可用 `/plugin-authoring` 请求当前 session 的作者目录并打开内置指南，也可显式刷新或启停（`my-mod` 为 manifest 名称）：
 
@@ -486,7 +486,7 @@ if (receipt.deny === undefined && receipt.isError !== true && receipt.result.typ
 - 草稿：`await $.prompt.read()` 返回 `{ text, cursor }`，`cursor` 是 UTF-16 偏移。`prompt.fill({ text, mode, decorations? })` 返回 `{ isFilled, text, cursor, refusal? }`；缺少 composer 或被对话框阻挡时分别返回 `no_composer`、`dialog`。draft 仍受调用者的 `prompt.read` 准入控制，没有声明读取或读取被拒绝时字段为空。replace 将编辑器切回 prompt 模式，装饰相对填入文本的 UTF-16 范围计算；宿主以实际接受的文本判断能否绘制。Unicode 清理在 hook 改写之后按缓存功能开关执行，装饰范围同步换算。`prompt.suggest({ text })` 返回 `{ isShown }`，可据此判断是否显示建议。
 - 插件提交：`await $.prompt.submit({ text: '检查当前变更', asUser: true })` 在当前 turn 完成后进入队列。省略 `asUser` 时模型文本带插件 sender 标记；`asUser: true` 省略该标记，但事件和 transcript 仍保留 `{ kind: 'plugin', name, asUser: true }` 来历。Promise 在 prompt 准入后返回原始或中间件改写的 `{ text, context?, origin }`，不会等待模型回答；被丢弃时返回 `{ drop }`。在 `prompt.submit`、tool/command 等可能持有 turn 的 hook 内等待它会被拒绝；应在独立 UI 回调等入口提交，prompt hook 中使用 `next`。
 - 宿主回执：`await $.fs.list()` 的每项包含 `mtimeMs`，普通文件使用同次 stat 的修改时间与字节大小，目录、链接和其他项为0，列表不跟随链接。`await $.process.run(['git', 'status', '--short'])` 返回 `exitCode/stdout/stderr/isStdoutTruncated/isStderrTruncated`；stdout、stderr 各自限4MiB，恰好限值不算截断；发生溢出时丢弃被上限切断的UTF-8尾部，没有溢出则按完整Buffer解码。可分别检查两项截断标志后处理输出。取消或超时会尝试终止真实子进程；终止失败会拒绝调用，未收到实际close不视为清理完成。公开失败使用带插件/命令前缀的HooksError，超时消息包含实际预算。
-- 原生验收：resize请求记录真实控制器Mach时钟，并与实际内核ACK及后续物理绘制帧关联；异步已发布文件尾仅说明可见prefix。使用方法、历史失败和剩余验收范围见[请求时钟有效性处置](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-native-driver-clock-validity-20261009.md)。完整输入owner与时序门禁仍未通过。
+- 原生验收：resize请求记录真实控制器Mach时钟，并与实际内核ACK及后续物理绘制帧关联；异步已发布文件尾仅说明可见prefix。使用方法、历史失败和剩余验收范围见[请求时钟有效性处置](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-native-driver-clock-validity-20261009.md)。完整输入owner与时序门禁仍未通过。
 - 会话数据：`session.repo()` 返回只读 `SessionRepo` 或 `null`；无参数 `session.messages()` 返回最近 4096 条主会话的 `SessionMessage`，保留文本、tool use 与已有 tool result。在 Agent 或嵌套查询中调用也读取主会话，每次调用读取实时绑定。`{ as: 'api' }` 返回引擎规范化后的 `{ role, content }` 消息，content 始终为数组，保留图片、文档、thinking 和配对的工具块，省略每次发送的 cache control。`{ agentId }` 读取当前 session 中前台/后台 Agent、持久 fork 或同进程 teammate 的实时或已保存对话；不可读取的 ID 返回包含该 ID 的 `{ deny }`。Workflow 的内部 Agent、其他 session 和无法读取记录的其他进程不在此接口范围内。resume 重新绑定后不会读到旧 session 的记录。`session.usage()` 的 `startedAt` 始终为 epoch 毫秒数，已记录的启动时间在恢复时保留、`/clear` 时重置；缺少记录的历史会话使用官方活动时钟回退，详见下面的兼容边界。
 - 中间件声明：已有 session 读取、授权和 HTTP hook 名称均可直接用于 `on`，支持 `!*`、命名空间 pattern 和否定 pattern；`next.trace` 提供只读 `received`、`returned`、`outcome` 及流事件的可选 `chunks`。`next.called/error` 只在 catch handler 提供，普通 handler 不应要求它们存在。
 - Validate 输出：`claude plugin validate /absolute/path/to/my-mod` 按注册顺序显示 matcher，例如 `ui.render{component=Pane, requestId=review}`；同名事件的不同注册分别保留。仅经 helper 调用的方法显示 `$.fs.read (via loadFile)`，helper 名去重后排序；同一方法也直接调用时省略 `via`。诊断静态读取 AST，不执行模块代码；未知值显示 `?`。这批输出修复不扩大已有模块准入范围。
@@ -500,17 +500,17 @@ if (receipt.deny === undefined && receipt.isError !== true && receipt.result.typ
 - Client 回调与重绘：已经接受的 Button/Input/Select 操作保留当时的回调，区域 resize 或新绘制不会静默丢掉排队输入。新画面替换后再次调用旧回调会拒绝；卸载会取消尚未执行的操作。当前回归可运行 `bun test ./src/services/mods/client.test.ts ./src/services/mods/clientRealm.test.ts`；held-callback 专项夹具已提交，可运行 `bun test ./src/services/mods/clientHeldCallbacks289.test.ts`。该回归与完整 Band UI 验收分别记录。
 - Pane 输入：没有 dialog 或其他输入所有权时，`Ctrl+X` 后按 `Tab` 依次经过 Band 实际控件、各可见 Pane 正文，再回到 composer；鼠标可直接进入可见控件。显式进入 Pane 保留当前草稿与光标，实际草稿值改变后退焦并作废旧请求；未显式持键时自动入焦要求空 composer，已持键后的 autoFocus 首控件允许未变更的非空草稿。未持键 Pane 的裸 Tab / Shift+Tab 由 composer 处理。已持键 Pane 内的 Tab、方向键和热键按实际控件处理，Input/Select 优先消费自身按键，Escape 关闭或退焦。控件未消费的普通字符继续进入 composer 并释放 Pane 持键；例如点击 diff 的 ask 后，可以直接输入下一条 prompt 或 `/exit`。同一个键盘事件不会重复派发。鼠标滚轮按实际命中的 Pane body 交给插件处理，Pane 外保持 transcript 滚动。
 - Band 使用：`Ctrl+X` 后按 `Tab`，把当前实际控件的 `component/requestId/plugin/element/origin` 交给 `ui.focus` 协商；合法改写按发布的真实控件落点，空格激活 Button。拒绝或不调用 next 时保留 Band body 持键，不虚构 Button 焦点。Band 未持键时，裸 Tab/Shift+Tab 留给 composer。点击 `[-]` 或 `Ctrl+X` 后按 `Ctrl+A` 折叠，按相同快捷键或点击提示展开；折叠值在同进程组件重挂和 runtime 替换后保留。快捷键可通过现有 keybindings 重绑或解绑。
-- 同 key 控件：人工 Band 及已持键 Pane 导航按实际控件顺序访问，即使同一插件的两个控件使用相同 key，Tab、Shift+Tab、上下键及 Enter 仍作用于当前槽位。人工跨插件移动保留目标控件的 plugin 与 person 来源。自动或插件改写焦点按 plugin/element 查找首个匹配；插件不调用 `next()` 时保留原槽位。定向官方 2.1.293 证据、回归和完整验收边界见[焦点与有效性记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-focus-chord-validity-20261008.md)。
+- 同 key 控件：人工 Band 及已持键 Pane 导航按实际控件顺序访问，即使同一插件的两个控件使用相同 key，Tab、Shift+Tab、上下键及 Enter 仍作用于当前槽位。人工跨插件移动保留目标控件的 plugin 与 person 来源。自动或插件改写焦点按 plugin/element 查找首个匹配；插件不调用 `next()` 时保留原槽位。定向官方 2.1.293 证据、回归和完整验收边界见[焦点与有效性记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-focus-chord-validity-20261008.md)。
 - Band 验证边界：固定官方2.1.289与本轮隔离Makefile新制品，均在160×40独立tmux中完成逐步Band→两Pane→composer以及六chord一次发送对照，作者focus DTO/原回执、按钮和Pane热键结果一致，双方正常 `/exit 0`。ROOT的 `built-claude` 未替换。完整公共scroll、动态上下文、modal、diff交互及所有logical/physical帧仍待验收，详见 `mods-test.md`。一次tmux发送不证明官方一次OS读取；源码测试另覆盖真正单次stdin读取。
 - 初始焦点：已持有键盘的可见 Pane，会把首个实际可见、带 `autoFocus: true` 的非 Client Button/Input/Select 交给真实 `ui.focus` 中间件协商。事件保留绘制控件的插件来源，从新的引擎调用开始，允许自身 hook 观察；只按宿主发布的真实落点应用 DOM 焦点。拒绝、不调用下层或无效改写不会虚构焦点，普通重绘保留已持有的输入和文本，卸载后的旧回执不能抢回键盘。Client 与 AbovePrompt 的完整焦点行为仍待对齐。
 - 焦点组合键回归：运行 `bun test --no-env-file ./src/components/ModsPane.chordNavigation.test.tsx ./src/components/ModsPane.test.tsx ./src/components/ModsAbovePrompt.test.tsx ./src/services/mods/ui.test.ts ./src/services/mods/diffTakeover.test.ts ./src/commands/diff/diff.test.tsx`。应在独立临时 HOME、CLAUDE_CONFIG_DIR、TMPDIR 和 XDG 目录内执行，并移除调用方认证环境变量。新增回归同时检查默认按键解析、`pendingChord` 清空、宿主快照、实际 DOM 焦点、`source`、空 `base` 控件及返回 composer 的完整循环。历史工作区的 Band/PromptInput 专项报告与当前提交可复现的回归分别记录；源码通过不能替代当前 binary 的逐帧和官方双端验收。
-- 组合键验收边界：官方 2.1.293 的默认定义为 `Chat` 上下文的 `ctrl+x tab -> abovePrompt:focus` 和 `ctrl+x ctrl+a -> abovePrompt:toggle`。面板尚未持键时不提前消费裸 Tab；组合键的前缀、完成、取消和解绑由现有按键系统处理。官方 2.1.293 的跨插件同 key 自动首焦定向运行确认原作者控件持焦并收到唯一 Enter 回调，装饰插件不收到回调，正常退出；旧 2.1.292 的同场景落点预期单独保留。该定向结果不等于最新版本完整验收。完整原生矩阵必须记录当前构建、同次运行的输入、快照、DOM 焦点、原始 PTY 输出和清理结果；零输出帧跨 resize、同步帧 ACK 和异常退出均不能据最终截图判为通过。诊断与准确证据边界见[焦点组合键记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-focus-chord-validity-20261008.md)。
+- 组合键验收边界：官方 2.1.293 的默认定义为 `Chat` 上下文的 `ctrl+x tab -> abovePrompt:focus` 和 `ctrl+x ctrl+a -> abovePrompt:toggle`。面板尚未持键时不提前消费裸 Tab；组合键的前缀、完成、取消和解绑由现有按键系统处理。官方 2.1.293 的跨插件同 key 自动首焦定向运行确认原作者控件持焦并收到唯一 Enter 回调，装饰插件不收到回调，正常退出；旧 2.1.292 的同场景落点预期单独保留。该定向结果不等于最新版本完整验收。完整原生矩阵必须记录当前构建、同次运行的输入、快照、DOM 焦点、原始 PTY 输出和清理结果；零输出帧跨 resize、同步帧 ACK 和异常退出均不能据最终截图判为通过。诊断与准确证据边界见[焦点组合键记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-focus-chord-validity-20261008.md)。
 - 焦点回归：运行 `bun test --no-env-file ./src/components/ModsPane.automaticFocus.test.tsx ./src/components/ModsPane.pluginFocus.test.tsx ./src/services/mods/ui.focusOwnership.test.ts ./src/ink/components/App.keyboardDispatch.test.tsx`。已有 automaticFocus 夹具覆盖真实 Worker、宿主入口、拒绝和改写；新增回归分别检查跨插件同 key 的实际 DOM/按键 owner，以及草稿变更的异步 fencing 和显式非空草稿持键后的首控件。新增组件夹具不冒充 Worker/CLI。focusOwner/autofocusHost/registrationMultiplicity 专项已提交，可运行 `bun test --no-env-file ./src/components/ModsPane.focusOwner.test.tsx ./src/components/ModsPane.autofocusHost.test.tsx ./src/services/mods/registrationMultiplicity289.test.ts`。测试需按上述要求隔离 HOME/config/认证；源码测试不替代双端 CLI 的界面验收。
 - 焦点与布局：有可见内容的 Button/Select/Input 用高亮提示实际焦点；列表分页按最终落点与已提交绘制顺序导航。Diff 按 Pane 与嵌套 Code 容器的可用宽度排版，终端 resize 后重新适配；dock 正文预算随实际可见高度和 composer 高度更新。内容可达性、长文本与窄屏降级仍受插件自身布局及 wrap 声明约束。
 - Pane 入场与宽度：自动打开的未入场面板通常等待144列；保留人工打开资格的面板等待110列。已入场的面板缩窄后仍保留，低于110列切换 inline，实际关闭后重新打开才重新计算入场条件。默认 dock outer 宽度为 `min(floor(columns * 0.45), 90, columns - 70)`，正文减去一列 grip；插件的 `columns` 请求正文宽度，dock outer 在24列至终端宽度减24列之间限制。inline 按实际自然内容高度与官方预算取较小值，正文边框和 padding 占4列、2行；多 tab 另占1行，空正文可为0行。fullscreen 输入区保持全宽；按官方2.1.289，dock 顶部始终预留1行，正文预算为输入区上方实际空间减1行。右上角 ✕ 与正文独立绘制，为人工关闭，不受 `closeOnEscape` 限制。用户手动尺寸持久化、grip拖拽和完整 resize 交互仍待对齐。
 - Button：`onPress(press)` 收到中间件处理后的 `UiPressArgument`，包含 `plugin/element/component/requestId/surface`；可用 `press.surface` 判断点击来自哪里。`variant: 'primary'` 在终端使用 `suggestion` 主题色，`secondary` 或省略时保留普通样式；`plain: true` 优先，hover 样式最后覆盖。`role: 'dismiss'` 只是绘制提示，关闭仍由回调调用 `$.ui.close({ id })` 完成。生成声明导出 `ButtonProps`、`UiPressArgument`、`RenderSurface`、`PressedLink` 和 `TextHoverProps`。
 - Diff action：插件声明相应 Button `action` 时，默认 Ctrl/Opt+Up/Down 切换文件，Ctrl+x 后按 b 切换 diff base；沿用现有 keybindings 配置，可重绑或解绑。显示用 `hotkey` 文本本身不会注册动作。
-- Pane 关闭：面板实际持有键盘焦点时，按 `Ctrl+X` 后按 `x` 请求人工关闭；Input/Select 字段持焦时也可使用。关闭先释放字段与宿主焦点，再执行 `ui.close`；插件保持面板打开或抛错时，旧的挂起焦点请求不能恢复焦点，后续新的聚焦请求仍可进入。AbovePrompt Band 不注册这组关闭上下文。可在 `~/.claude/keybindings.json` 的 `Pane` / `PaneField` bindings 中把 `pane:close` 重绑或设为 `null`；两种上下文须分别配置。格式与上下文说明见 [Anthropic keybindings 文档](https://code.claude.com/docs/en/keybindings)，Mods API 见 [官方参考](https://code.claude.com/docs/en/plugins/mods/reference)。本批的测试与尚未完成的真实终端验收见[关闭与验收记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-pane-close-and-acceptance-20261008.md)。
+- Pane 关闭：面板实际持有键盘焦点时，按 `Ctrl+X` 后按 `x` 请求人工关闭；Input/Select 字段持焦时也可使用。关闭先释放字段与宿主焦点，再执行 `ui.close`；插件保持面板打开或抛错时，旧的挂起焦点请求不能恢复焦点，后续新的聚焦请求仍可进入。AbovePrompt Band 不注册这组关闭上下文。可在 `~/.claude/keybindings.json` 的 `Pane` / `PaneField` bindings 中把 `pane:close` 重绑或设为 `null`；两种上下文须分别配置。格式与上下文说明见 [Anthropic keybindings 文档](https://code.claude.com/docs/en/keybindings)，Mods API 见 [官方参考](https://code.claude.com/docs/en/plugins/mods/reference)。本批的测试与尚未完成的真实终端验收见[关闭与验收记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-pane-close-and-acceptance-20261008.md)。
 - 官方 diff 使用：运行 `/diff` 打开面板。全屏中可用 `Ctrl+X` 后按 `b` 切换 base，`Ctrl/Opt+Up/Down` 翻动文件列表，点击文件定位正文；点击 `ask` 后选中 diff 随下一条被接受的 prompt 传入。再次点击 `asked ✓` 取消附加。按键仍遵循当前 keybindings 和插件实际声明的 action。已验证的接受路径与待验证的取消、内联及 resize 路径分别记录在 `mods-test.md`。
 - 权限边界：模型工具仍经过原有 schema、managed hooks 与权限审批。**Worker/VM 不是 OS 安全沙箱**，Mod 的 fs/process 宿主能力不自动等同于模型 Read/Bash 权限；只运行经过审查的可信插件。
 - 兼容性边界：已提供自动作者声明、`claude plugin validate`、`claude plugin test` 和 `/plugin-authoring`，但不宣称实现全部官方 API、模型流、桌面/远端 surface 或官方 binary 动态 parity。Node `dist/cli.js` 不是当前作者工具验收目标；跨平台、完整 release gate、逐帧 logical/physical 与未执行的官方 rollout 分支仍记为未覆盖。
@@ -542,11 +542,11 @@ TMPDIR="$validation_tmp" python3 .claude/skills/release-validation/scripts/test-
 
 Linux 上运行完整 `run-binary-gate.py` 矩阵需要：内核允许非特权 user namespace（例如 Ubuntu 需放开 apparmor 的 `restrict_unprivileged_userns`）、Landlock ABI ≥ 3、允许 ptrace（原生终端采集用 seccomp `RET_TRACE` + ptrace），以及 `@xterm/headless` 文件不是硬链接（独立回放要求 nlink 为 1；Bun 在 Linux 默认以硬链接安装，请用 `bun install --frozen-lockfile --backend=copyfile`）。以 root 运行时启动器会为二进制注入 `IS_SANDBOX=1`。任一条件不满足时相关目标直接失败，不回退到不隔离运行；retained 模式（S7、readiness）仍只支持 macOS。
 
-该入口执行所有已定义的 retained 回归。真实门禁仍须新构建、动态 baseline 和完整 `run-binary-gate.py` 矩阵；`--targets` 只追加目标，不能缩减必验范围。缺失、跨运行或仅空文件/目录的证据不能通过。code-review 的空变更 Scope 核对本案真实父子调用、请求及通知，最终汇总重验输入快照与证明 JSON 的哈希；其完整后续阶段仍需验收。该历史 Scope 轮矩阵为 28 项完成、26通过、2失败，整体未通过（不是最新门禁结果），见[Scope 与封存复核](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/release-scope-identity-validity-20261008.md)；[上一批验收记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/release-acceptance-validity-20261008.md)保留历史结果。
+该入口执行所有已定义的 retained 回归。真实门禁仍须新构建、动态 baseline 和完整 `run-binary-gate.py` 矩阵；`--targets` 只追加目标，不能缩减必验范围。缺失、跨运行或仅空文件/目录的证据不能通过。code-review 的空变更 Scope 核对本案真实父子调用、请求及通知，最终汇总重验输入快照与证明 JSON 的哈希；其完整后续阶段仍需验收。该历史 Scope 轮矩阵为 28 项完成、26通过、2失败，整体未通过（不是最新门禁结果），见[Scope 与封存复核](https://github.com/Esonhugh/claude-code/blob/master/docs/research/release-scope-identity-validity-20261008.md)；[上一批验收记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/release-acceptance-validity-20261008.md)保留历史结果。
 
-Darwin native journal 另记录实际 child 的 `read/readv` 与两种 `NOCANCEL` 入口：保存原返回值、errno 和成功读取的字节前缀，识别同一注册 PTY 的 fd 别名。它不把 broker 发出的 bytes 当作 child 已读取，也不把读取成功当作解析或输入消费证明。`records.bin` 的 kind 3 与 stdout 输出分开；实际 CLI 回归另生成 `child-input-read-proof.json`，Mach 时间按十进制字符串保存。运行方式与剩余输入链见[child 读入证据](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-native-child-input-read-validity-20261009.md)。
+Darwin native journal 另记录实际 child 的 `read/readv` 与两种 `NOCANCEL` 入口：保存原返回值、errno 和成功读取的字节前缀，识别同一注册 PTY 的 fd 别名。它不把 broker 发出的 bytes 当作 child 已读取，也不把读取成功当作解析或输入消费证明。`records.bin` 的 kind 3 与 stdout 输出分开；实际 CLI 回归另生成 `child-input-read-proof.json`，Mach 时间按十进制字符串保存。运行方式与剩余输入链见[child 读入证据](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-native-child-input-read-validity-20261009.md)。
 
-Native30 是历史记录；已封存的 Native35 完整矩阵仍为29项完成、23通过、6失败，准确范围见[Native35处置](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-native-payload-closure-validity-20261008.md#native35-最终处置)。零输出观察只有在实际raw区间为零且resize位于其start/end之间时，才与start的物理网格比较；仍回放全部resize并要求后续新尺寸帧。ACK在start前生效的旧快照继续失败，同步ACK的时序门禁也继续失败，详见[帧与验收记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-terminal-noack-validity-20261008.md)。
+Native30 是历史记录；已封存的 Native35 完整矩阵仍为29项完成、23通过、6失败，准确范围见[Native35处置](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-native-payload-closure-validity-20261008.md#native35-最终处置)。零输出观察只有在实际raw区间为零且resize位于其start/end之间时，才与start的物理网格比较；仍回放全部resize并要求后续新尺寸帧。ACK在start前生效的旧快照继续失败，同步ACK的时序门禁也继续失败，详见[帧与验收记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-terminal-noack-validity-20261008.md)。
 
 Anthropic 的 [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview)、[API reference](https://code.claude.com/docs/en/plugins/mods/reference)、[organization policy](https://code.claude.com/docs/en/plugins/mods/admin) 和 [官方示例源码](https://github.com/anthropics/claude-code/tree/main/mods) 可用于了解官方设计（2026-10-04 核对）。作者应以目标 binary 生成的声明与 `plugin validate` 为可调用 API 的依据；`ui.notice`、公开 telemetry 和 headless `command.run` 已分别提交生产路径修复；`ui.ask`、音频、MCP 与 session 操作等仍需按实际宿主和完整生命周期逐项验收。已存在同名方法也仍需检查参数、返回值、生产入口和 UI，不能仅凭名称认定兼容。源码已支持已准入且存活的 builtin/inline 官方 diff Mod 接管 `/diff`，同步暂停原生 sidebar 的自动打开与轮询，在卸载或失效后释放接管。普通 Mod 无法通过名称、manifest 或公开字段取得该身份。生产启动已加载独立的官方 2.1.295 diff 归档，并接入官方交互 surface、可用性开关和首次偏好恢复；`agents-md` 仍保留 2.1.277。真实 startup、原样 Worker、接管及资源打包控制有源码验证。官方289和隔离新制品已在160×40全屏九文件 fixture 中完成 uncommitted 切换、列表翻页、选中文件、ask、直接输入及正常退出对照；两条真实 composer prompt 的准入结果一致，首条附加选中 diff，第二条不重复附加。只有本地64/93帧完成logical/physical核对；通知位置、辅助模型选择仍有差异，普通终端内联、resize、取消/丢弃、上下文预算和官方全帧仍待验收，详见 `mods-test.md`。
 
@@ -572,7 +572,7 @@ print 模式也提供 `$.ui.log`：两种目标都会写入启用的 debug 日�
 
 交互终端的 transcript 日志按官方 `notice` 级别显示为无圆点的暗色提示，默认模式可见；原有普通 `info` 仍按 verbose 设置显示。
 
-SDK 导出 `SDKUILogMessage`，`SDKMessage` union 和运行时 schema 均接受此事件。聚焦回归：`bun test --no-env-file ./src/cli/print.modsLog.test.ts ./src/cli/print.modsLog.types.test.ts`；官方 2.1.292 实测与范围见 [print 日志专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-print-log-20261007.md)。
+SDK 导出 `SDKUILogMessage`，`SDKMessage` union 和运行时 schema 均接受此事件。聚焦回归：`bun test --no-env-file ./src/cli/print.modsLog.test.ts ./src/cli/print.modsLog.types.test.ts`；官方 2.1.292 实测与范围见 [print 日志专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-print-log-20261007.md)。
 
 ### 持久状态通知
 
@@ -747,7 +747,7 @@ export const register: Register = on => {
 
 #### 可复用测试 Mod
 
-仓库自带 [`examples/mods/mods-test-lab`](https://github.com/Esonhugh/claude-code/blob/dev/examples/mods/mods-test-lab)，用于观察真实插件生命周期、命令、prompt/工具/turn 事件和 Pane 交互。构建后可在独立配置、私有 Git fixture 和 tmux 中启动，不读取个人认证或调用真实模型。`check/run` 在 macOS 需要 `sandbox-exec`，在 Linux 需要 `/usr/bin/python3` 运行 `scripts/linux-sandbox-exec.py`（user/mount/net 命名空间 + Landlock，网络只有沙箱内 loopback；`accept-builtin` 的 provider 经 `provider.sock` 转发进沙箱，`run`/`run-builtin` 的 `--api-url` 在 Linux 上不可达），`run` 另需已安装的 tmux；没有不隔离的 fallback：
+仓库自带 [`examples/mods/mods-test-lab`](https://github.com/Esonhugh/claude-code/blob/master/examples/mods/mods-test-lab)，用于观察真实插件生命周期、命令、prompt/工具/turn 事件和 Pane 交互。构建后可在独立配置、私有 Git fixture 和 tmux 中启动，不读取个人认证或调用真实模型。`check/run` 在 macOS 需要 `sandbox-exec`，在 Linux 需要 `/usr/bin/python3` 运行 `scripts/linux-sandbox-exec.py`（user/mount/net 命名空间 + Landlock，网络只有沙箱内 loopback；`accept-builtin` 的 provider 经 `provider.sock` 转发进沙箱，`run`/`run-builtin` 的 `--api-url` 在 Linux 上不可达），`run` 另需已安装的 tmux；没有不隔离的 fallback：
 
 ```bash
 make build
@@ -797,9 +797,9 @@ bun scripts/mods-test-lab.mjs accept-builtin --binary ./built-claude
 
 停止手工会话后可用 `bun scripts/mods-test-lab.mjs clean <run目录>` 回收工具自己的运行目录，活跃或封存的验收记录不会自动删除。`check` 只检查 discovery/preparation/scan；builtin acceptance 通过也只证明当前制品的上述场景，不等于全部官方 Mods、远端 surface、官方 binary parity 或完整 release gate 通过。
 
-[`examples/mods`](https://github.com/Esonhugh/claude-code/blob/dev/examples/mods) 另保留 Token Weather、Blast Radius 和 Replay Theater 三个官方 2.1.287 作者示例的原样文件，可在官方与本地 CLI 间互换，用于 `plugin validate`、`plugin test` 和声明检查；示例通过不代表全部 Mods API 或终端场景通过。
+[`examples/mods`](https://github.com/Esonhugh/claude-code/blob/master/examples/mods) 另保留 Token Weather、Blast Radius 和 Replay Theater 三个官方 2.1.287 作者示例的原样文件，可在官方与本地 CLI 间互换，用于 `plugin validate`、`plugin test` 和声明检查；示例通过不代表全部 Mods API 或终端场景通过。
 
-测试方案、实际结果和未覆盖项见根目录 [`mods-test.md`](https://github.com/Esonhugh/claude-code/blob/dev/mods-test.md)；生命周期与契约依据见 [`docs/research/claude-mods.md`](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/claude-mods.md)。
+测试方案、实际结果和未覆盖项见根目录 [`mods-test.md`](https://github.com/Esonhugh/claude-code/blob/master/mods-test.md)；生命周期与契约依据见 [`docs/research/claude-mods.md`](https://github.com/Esonhugh/claude-code/blob/master/docs/research/claude-mods.md)。
 
 ### Mods 的原生错误信息
 
@@ -864,7 +864,7 @@ CLI 启动时校验并自动恢复损坏的内置 Mods 缓存。多个 CLI 同�
 
 运行 `env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN bun test --no-env-file ./src/screens/REPL.submit.test.ts`。测试自行创建真实路径的临时 HOME／配置／XDG 目录，使用占位认证，并在结束后恢复环境，不需要调用者的 API key。恢复夹具覆盖所选会话记录传入成本恢复器，以及同 ID 恢复时 diff 和原始上下文的重置。
 
-完整逐文件复验表见 [2026-10-07 验证记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-validation-20261007.md)。逐文件通过与同进程全量 suite、官方二进制交互门禁分别验收。
+完整逐文件复验表见 [2026-10-07 验证记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-validation-20261007.md)。逐文件通过与同进程全量 suite、官方二进制交互门禁分别验收。
 
 
 ### Mod spawn 的并发上限
@@ -890,7 +890,7 @@ on('tool.call', async ($, e, next) => {
 })
 ```
 
-同一插件内的 hook 可看到本插件其他 hook 的未处理回执；离开插件后才核对标记来源。保留 `next(e)` 的原回执，或保留同一个 `ref` 和未改写的 `result`，才能保留标记；自行设置它不能证明只读。按官方 2.1.292 的运行实现，插件主动调用 `$.tool.call()` 的最终回执会移除该标记，观察该执行的其他 hook 仍可读取它。在启用官方 diff mod 的终端会话中，用 `/diff` 切换视图；文件写入后可查看实际变更。事件和方法索引见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)，精确类型以安装版本写出的声明为准。证据与未覆盖项见 [只读标记专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-tool-readonly-20261007.md)。
+同一插件内的 hook 可看到本插件其他 hook 的未处理回执；离开插件后才核对标记来源。保留 `next(e)` 的原回执，或保留同一个 `ref` 和未改写的 `result`，才能保留标记；自行设置它不能证明只读。按官方 2.1.292 的运行实现，插件主动调用 `$.tool.call()` 的最终回执会移除该标记，观察该执行的其他 hook 仍可读取它。在启用官方 diff mod 的终端会话中，用 `/diff` 切换视图；文件写入后可查看实际变更。事件和方法索引见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)，精确类型以安装版本写出的声明为准。证据与未覆盖项见 [只读标记专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-tool-readonly-20261007.md)。
 
 ### Mods 面板的键盘处理顺序
 
@@ -924,7 +924,7 @@ return Box({ children: [Button({
 
 `onPress` 收到 `ui.press` 参数，含插件、控件键、surface、component 和 requestId。焦点参数携带插件与控件键。历史官方 2.1.292 对照中，不同插件复用同一键时焦点事件与 Enter actor 曾不一致。官方 2.1.293 的定向原生对照改为按 plugin 与 key 落到作者控件；本地采用该已核实行为。插件应使用不同控件键来避免这种歧义。官方 2.1.292 的 `display: 'none'` 保留控件注册，隐藏控件也可能获焦点及接收 Enter；不希望它参与焦点时，应从绘制树中省略它。
 
-运行 `bun test --no-env-file ./src/components/ModsPane.automaticFocus.test.tsx ./src/services/mods/uiRealm.test.ts` 检查真实 Worker 和输入。官方源码及终端对照、候选与工作区结果见 [自动聚焦验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-automatic-focus-20261007.md)。本批只验证 Pane；Band、Client 和完整 UI 对齐继续单独验收。
+运行 `bun test --no-env-file ./src/components/ModsPane.automaticFocus.test.tsx ./src/services/mods/uiRealm.test.ts` 检查真实 Worker 和输入。官方源码及终端对照、候选与工作区结果见 [自动聚焦验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-automatic-focus-20261007.md)。本批只验证 Pane；Band、Client 和完整 UI 对齐继续单独验收。
 
 当前对照的 35 个完整面板矩形中有 31 个字符、样式及位置相同；Input/Select 的四个状态帧仍有差异，展开列表、光标及重绘状态需继续对齐。焦点与回调行为通过不代表所有控件 UI 已匹配。
 
@@ -947,7 +947,7 @@ return Input({
 
 成功提交后，host 在没有后续编辑时清空该输入，清空不会再发 `onInput`。回执等待期间重复 Enter 不会重复提交；拒绝或未送达保留文本。显式 value 的新值覆盖缓存，值相同的重绘保留当前编辑。
 
-运行 `bun test --no-env-file ./src/components/ModsPane.inputPresentation.test.tsx` 检查这些状态。官方源码、三侧终端对照与精确验收边界见 [Input 专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-input-presentation-20261007.md)；Select 展开列表和完整 UI 仍须继续验收。
+运行 `bun test --no-env-file ./src/components/ModsPane.inputPresentation.test.tsx` 检查这些状态。官方源码、三侧终端对照与精确验收边界见 [Input 专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-input-presentation-20261007.md)；Select 展开列表和完整 UI 仍须继续验收。
 
 本轮最终制品的两个 Input 状态帧与官方 2.1.292 完全相同；整体 35 帧中 **33 帧相同**，其余两个 Select 帧共 50 个差异单元格。完整画面对照仍未通过，详细结果以上述 Input 专项为准。
 
@@ -967,7 +967,7 @@ return Select({
 
 回执等待期间显示乐观选择；hook 改写结果的 value 会更新已选值，较晚结果不会覆盖后续选择。相同 value 的重绘保留当前选择，新 value 才覆盖。省略或不匹配选项的 value 显示 none；options 非空且 value 唯一。
 
-运行 `bun test --no-env-file ./src/components/ModsPane.selectPresentation.test.tsx`。官方源码、三侧新制品对照、失败记录和验收范围见 [Select 专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-select-state-20261007.md)。
+运行 `bun test --no-env-file ./src/components/ModsPane.selectPresentation.test.tsx`。官方源码、三侧新制品对照、失败记录和验收范围见 [Select 专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-select-state-20261007.md)。
 
 最终官方/候选/工作区对照各 **51/51 个完整面板矩形相同，0 个差异单元格**，含原 35 帧和新增 16 帧 Select 状态。完整作者类型、Band/Client、任务取消、多主题与全终端帧仍需单独验收，不能据此宣称全部 Mods 已对齐。
 
@@ -976,7 +976,7 @@ return Select({
 
 使用 `await $.ui.copy({text: '需要复制的文本'})` 复制原文；省略 `surface` 时选择首个附着界面，也可指定 `terminal`、`desktop`、`mobile` 或 `vscode`。`ui.copy` hook 通过 `next({...e,text})` 改写复制内容，或返回 `{value:{isCopied:false,reason:'refused'}}`；`{deny:'原因'}` 会拒绝调用。
 
-成功回执为 `{isCopied:true}`；失败原因包括 `no-surface`、`no-clipboard` 和 `refused`。终端复用既有剪贴板路径；OSC 52 输出上限为 1 MiB，远程目标文本上限为一百万个 UTF-16 code units。远程界面还需要自己的 responder。本轮原生流程和精确范围见 [剪贴板专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-ui-copy-20261007.md)。
+成功回执为 `{isCopied:true}`；失败原因包括 `no-surface`、`no-clipboard` 和 `refused`。终端复用既有剪贴板路径；OSC 52 输出上限为 1 MiB，远程目标文本上限为一百万个 UTF-16 code units。远程界面还需要自己的 responder。本轮原生流程和精确范围见 [剪贴板专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-ui-copy-20261007.md)。
 
 
 ### Mod 模型文本块与完成回执
@@ -1002,7 +1002,7 @@ else $.ui.log(reply.reason)
 
 `timeoutMs` 接受正整数，实际计时最大为 2147483647 毫秒；从核心请求开始计时，Hook 执行使用自己的预算。超时返回 aborted。effort 使用官方五个名称，按现有模型能力选择是否发送。已取消的作者 signal 可以在调用前阻止请求；完整在途取消、其他 provider 能力和 fork/classify 最新行为仍按专项验收范围检查。
 
-使用 `--debug --debug-file /absolute/path/debug.log` 查看 `[Mods] model.complete`：包含模型、字符长度、块数、结果、HTTP 分类和用量。运行 `bun test --no-env-file ./src/services/mods/modelTextBlocks.test.ts ./src/services/mods/modelResults.test.ts ./src/services/mods/modelOptions.test.ts` 检查相关契约；[专项对照](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-model-complete-292-20261007.md) 列出实际覆盖与剩余差异。接口背景见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
+使用 `--debug --debug-file /absolute/path/debug.log` 查看 `[Mods] model.complete`：包含模型、字符长度、块数、结果、HTTP 分类和用量。运行 `bun test --no-env-file ./src/services/mods/modelTextBlocks.test.ts ./src/services/mods/modelResults.test.ts ./src/services/mods/modelOptions.test.ts` 检查相关契约；[专项对照](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-model-complete-292-20261007.md) 列出实际覆盖与剩余差异。接口背景见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
 
 
 ### Mod 分类器与分类 Hook
@@ -1020,7 +1020,7 @@ on('prompt.submit', async ($, e, next) => {
 
 按官方 2.1.292，分类提示词把每一行文本标成数据，使用 20 个基础输出 token。回复去掉首尾空白、引号和尾部句点，先进行大小写无关的完整匹配，再按标签长度选择有边界的命中，返回标签原来的拼写；重复标签允许，长度相同时保持输入顺序。未命中返回 `undefined`；空回复、请求错误、取消和策略拒绝抛出 `HooksError` 并指出原因。初始文本与标签列表形状在 Hook 前检查，标签内容在核心检查，Hook 可以修复标签。最终交给核心的数据仍检查文本和标签列表的形状；JavaScript Hook 的 `{value}` 保持不透明，公开 TypeScript 类型仍限定分类结果为标签或 `undefined`。
 
-`--debug --debug-file /absolute/path/debug.log` 中的 `[Mods] model.classify` 记录插件、模型、文本长度、标签数量、命中索引或失败原因，不新增正文日志。运行 `bun test --no-env-file ./src/services/mods/modelClassify.test.ts ./src/services/mods/modelRuntime.test.ts` 检查分类和真实 Worker 路径。原生对照范围与剩余限制见 [分类器专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-classify-292-20261007.md)；公开类型以本版本生成的声明为准，参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
+`--debug --debug-file /absolute/path/debug.log` 中的 `[Mods] model.classify` 记录插件、模型、文本长度、标签数量、命中索引或失败原因，不新增正文日志。运行 `bun test --no-env-file ./src/services/mods/modelClassify.test.ts ./src/services/mods/modelRuntime.test.ts` 检查分类和真实 Worker 路径。原生对照范围与剩余限制见 [分类器专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-classify-292-20261007.md)；公开类型以本版本生成的声明为准，参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
 
 
 ### Mod 模型完成参数与错误
@@ -1040,7 +1040,7 @@ on('command.run', { command: 'summarize' }, async ($, event) => {
 
 参数错误和策略 `deny` 抛出 `HooksError`，包含调用插件名；API、空回复和请求取消继续使用此前定义的结构化回执。模型允许列表忽略解析名称中的 `[1m]` 上下文标记。JavaScript 的非有限数值可以进入 Hook 修复；最终模型参数仍按正整数规则拒绝。模型字符串交给已有解析器，包括空字符串；这表示 Mods 不提前拒绝，不保证真实服务会接受空模型名。未知第一方模型在完成请求中留出 2048 个 thinking token；`CLAUDE_CODE_MODEL_CAPABILITIES` 的 `rejects_disabled_thinking` / `-rejects_disabled_thinking` 控制该决定，已知允许关闭 thinking 的旧模型保留官方优先规则。
 
-调试日志记录模型、请求输出、实际 cap、thinking 余量和钳制后的 deadline。运行 `bun test --no-env-file ./src/services/mods/modelValidation.test.ts ./src/services/mods/modelOptions.test.ts ./src/services/mods/modelRuntime.test.ts` 检查参数和 Worker 路径。精确原生验收与限制见 [模型参数专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-model-params-292-20261007.md)，作者类型参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 及安装版本生成的声明。
+调试日志记录模型、请求输出、实际 cap、thinking 余量和钳制后的 deadline。运行 `bun test --no-env-file ./src/services/mods/modelValidation.test.ts ./src/services/mods/modelOptions.test.ts ./src/services/mods/modelRuntime.test.ts` 检查参数和 Worker 路径。精确原生验收与限制见 [模型参数专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-model-params-292-20261007.md)，作者类型参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 及安装版本生成的声明。
 
 
 ### 模型完成的独立取消信号
@@ -1062,7 +1062,7 @@ if (!reply.isAnswered && reply.reason === "aborted") {
 
 信号属于 options，模型 Hook 的 `e` 中没有 `signal`。已取消的信号优先于请求检查，不派发模型 Hook、不发送请求；普通完成或核心超时/取消的回执和用量可修改，作者端提前取消或 Hook 取消返回共享冻结回执。信号 getter 只读取一次，结算后移除监听器。JavaScript 会忽略未使用的 options 与额外参数，但公开 TypeScript 仍要求 `ModelCompleteOptions` 的 `signal?: AbortSignal`；非法信号报带插件名的 `HooksError`。模型 Hook 在处理取消时仍可用 `$.ui.log(..., { to: "debug" })` 输出最终诊断。
 
-本批次验证命令：`bun test --no-env-file ./src/services/mods/modelSignals.test.ts ./src/services/mods/modelLocalCancellation.test.ts ./src/services/mods/modelAbort.test.ts`。精确原生对照和未覆盖范围见 [取消专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-model-signals-292-20261007.md)，作者契约参见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 和插件生成的声明。
+本批次验证命令：`bun test --no-env-file ./src/services/mods/modelSignals.test.ts ./src/services/mods/modelLocalCancellation.test.ts ./src/services/mods/modelAbort.test.ts`。精确原生对照和未覆盖范围见 [取消专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-model-signals-292-20261007.md)，作者契约参见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference) 和插件生成的声明。
 
 ### Mods 模型 fork 与父轮次取消
 
@@ -1085,11 +1085,11 @@ fork 沿用快照模型和工具定义；工具调用由权限回调拒绝，最
 
 在 `turn.step` hook 中调用模型时，父轮次取消会传入 `next.signal`：模型核心中的 complete/fork 返回普通可修改的 `aborted` 回执；classify 抛出 `${plugin}: $.model.classify: the request was aborted`。若取消发生在模型 Mods hook 内，则调用拒绝为 `HooksError: user-cancel`，finally 可读取相同的 `next.signal.reason` 并写日志。调用者自己的 complete `options.signal` 仍使用共享冻结取消回执，详见上一节。
 
-对照来源为官方 2.1.292 原生制品和生成的作者声明；[验收边界与证据](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-model-parent-fork-292-20261007.md)。SSE 部分 usage 字段的协议见 [Anthropic Streaming 文档](https://platform.claude.com/docs/en/build-with-claude/streaming)。完整请求上下文和所有 UI/diff 行为仍在逐项验证。
+对照来源为官方 2.1.292 原生制品和生成的作者声明；[验收边界与证据](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-model-parent-fork-292-20261007.md)。SSE 部分 usage 字段的协议见 [Anthropic Streaming 文档](https://platform.claude.com/docs/en/build-with-claude/streaming)。完整请求上下文和所有 UI/diff 行为仍在逐项验证。
 
 ### Mods 宿主取消原因
 
-嵌入方调用 `runtime.dispatch(..., {signal})` 或 `runtime.stream(..., {signal})` 时，取消会保留原始 `signal.reason`；trusted host callback 发起的嵌套操作继承该原因，局部 `$.clock.sleep(ms, {signal})` 也保留其取消原因。跨 Worker 的错误仍按公开协议传递，不能依赖跨 realm 的对象身份。回调结束后能力失效，取消继续回收所属进程，并有界等待 stream 收尾。源码回归、真实 CLI 相邻验证和未完成兼容范围见[取消与缺口复核](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-cancellation-audit-292-20261008.md)。
+嵌入方调用 `runtime.dispatch(..., {signal})` 或 `runtime.stream(..., {signal})` 时，取消会保留原始 `signal.reason`；trusted host callback 发起的嵌套操作继承该原因，局部 `$.clock.sleep(ms, {signal})` 也保留其取消原因。跨 Worker 的错误仍按公开协议传递，不能依赖跨 realm 的对象身份。回调结束后能力失效，取消继续回收所属进程，并有界等待 stream 收尾。源码回归、真实 CLI 相邻验证和未完成兼容范围见[取消与缺口复核](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-cancellation-audit-292-20261008.md)。
 
 ### Mods 测试环境隔离
 
@@ -1100,7 +1100,7 @@ bun test --no-env-file ./src/query.promptCompose.test.ts
 bun test --no-env-file ./src/services/mods/modelFork292.test.ts
 ```
 
-这些是模型替身驱动的源码回归；完整运行时、UI、官方 diff 和 G5 验收仍需对应的真实入口证据。详见 [测试隔离记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-test-isolation-20261007.md)。
+这些是模型替身驱动的源码回归；完整运行时、UI、官方 diff 和 G5 验收仍需对应的真实入口证据。详见 [测试隔离记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-test-isolation-20261007.md)。
 
 ### Mods 轮次完成 checkpoint
 
@@ -1112,7 +1112,7 @@ bun test --no-env-file ./src/services/mods/modelFork292.test.ts
 bun test --no-env-file ./src/screens/REPL.turnCheckpoint292.test.ts
 ```
 
-[本批验证与已知差异](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-turn-checkpoint-292-20261007.md)区分准确提交候选、工作区与官方。完整附件、官方 `· done` 时间显示和其他原生 `ui.render` 站点继续对齐；当前结果不代表完整上下文或 UI 已一致。
+[本批验证与已知差异](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-turn-checkpoint-292-20261007.md)区分准确提交候选、工作区与官方。完整附件、官方 `· done` 时间显示和其他原生 `ui.render` 站点继续对齐；当前结果不代表完整上下文或 UI 已一致。
 
 ### Mods 原生完成行的绘制
 
@@ -1138,9 +1138,9 @@ export function register(on) {
 `next(e)` 保留原生行，也可在一个自定义树中使用多次；改写 `word` 或 `durationMs` 只影响这次绘制，不修改历史 checkpoint。返回 `Text` 可替换整行，返回空 `Box` 可隐藏。即使配置 `showTurnDuration=false`，插件仍能替换完成行。按作者声明构建 Client、按钮等组件时，宿主保留其绘制和回调的生命周期；卸载、重载或失效的旧绘制不能继续操作新行。
 
 
-异步绘制应使用 `next.signal` 取消等待，例如 `await $.clock.sleep(500, { signal: next.signal })`。原生站点的新输入、`$.ui.invalidate('ui.render')` 或组件卸载会中止旧绘制；Worker 内的原因是 `HooksError: ui.render: superseded`。已有画面在新绘制等待时继续显示，新画面提交后才释放旧回调；相同输入不重新调用钩子。不要把被取消的绘制作为成功结果，也不要在旧绘制中继续更新状态。源码、实际终端 resize、重复失效和 `/clear` 的对照见[绘制生命周期验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-render-lifetime-292-20261007.md)；作者参数和类型以[官方 Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)及生成声明为准。
+异步绘制应使用 `next.signal` 取消等待，例如 `await $.clock.sleep(500, { signal: next.signal })`。原生站点的新输入、`$.ui.invalidate('ui.render')` 或组件卸载会中止旧绘制；Worker 内的原因是 `HooksError: ui.render: superseded`。已有画面在新绘制等待时继续显示，新画面提交后才释放旧回调；相同输入不重新调用钩子。不要把被取消的绘制作为成功结果，也不要在旧绘制中继续更新状态。源码、实际终端 resize、重复失效和 `/clear` 的对照见[绘制生命周期验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-render-lifetime-292-20261007.md)；作者参数和类型以[官方 Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)及生成声明为准。
 
-没有匹配当前输入的 `ui.render` 钩子时，完成行直接走原生绘制。实际终端和源码对照范围见[本批验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-native-duration-292-20261007.md)。其他原生组件和官方完成时间/后台等待格式仍需后续对齐；本节不宣称所有 UI 或 diff viewer 已匹配。
+没有匹配当前输入的 `ui.render` 钩子时，完成行直接走原生绘制。实际终端和源码对照范围见[本批验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-native-duration-292-20261007.md)。其他原生组件和官方完成时间/后台等待格式仍需后续对齐；本节不宣称所有 UI 或 diff viewer 已匹配。
 
 
 ### Mods 助手文本行
@@ -1159,7 +1159,7 @@ on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
 
 `next(e)` 保留原生 Markdown 和错误消息处理；可多次调用以绘制不同文本，也可直接返回自己的树。这些改写只影响显示，原始会话正文仍保存。`isSummary`、`onScreen` 和消息身份由宿主确定；不得在普通行中添加 `isSummary: true`。非法续绘或自定义树失败时回退原生回复。
 
-[本批验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-assistant-text-292-20261007.md)记录准确提交候选、工作区和官方制品的独立证据。narration 摘要见下节；其他原生消息站点、完整模型显示适配及 diff viewer 继续对齐。
+[本批验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-assistant-text-292-20261007.md)记录准确提交候选、工作区和官方制品的独立证据。narration 摘要见下节；其他原生消息站点、完整模型显示适配及 diff viewer 继续对齐。
 
 
 ### Mods narration 摘要
@@ -1175,9 +1175,9 @@ on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
 
 `isSummary` 保留为只读字段，不能删除、设置 false 或加入普通行。`next(e)` 使用原生摘要 Markdown 和模型相关的 “· summary” 标记；直接返回插件树时，其内容由插件绘制。`isFirstOfReply` 可改写以控制首行标记，空显示文本可隐藏该次原生续绘。
 
-已签名的非空 narration 消息完成时，宿主清空其短时 thinking 预览，再交给原生消息行和 Mods 绘制，避免摘要在普通视图或 transcript 中出现两份。普通私有 thinking 的预览保留规则沿用现有路径；本批完成交接与剩余流式差异见[验收记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-summary-handoff-292-20261007.md)。
+已签名的非空 narration 消息完成时，宿主清空其短时 thinking 预览，再交给原生消息行和 Mods 绘制，避免摘要在普通视图或 transcript 中出现两份。普通私有 thinking 的预览保留规则沿用现有路径；本批完成交接与剩余流式差异见[验收记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-summary-handoff-292-20261007.md)。
 
-`maxProseWidth` 是可选的终端列数设置，整数且至少 40。摘要 prose 按该宽度换行，顶层代码和表格保留终端宽度；不在保存正文中增加换行。当前已接线的消费者与尚未验证的复杂 Markdown、模型缓存和动态桌面路径见[本批验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-assistant-summary-292-20261007.md)。
+`maxProseWidth` 是可选的终端列数设置，整数且至少 40。摘要 prose 按该宽度换行，顶层代码和表格保留终端宽度；不在保存正文中增加换行。当前已接线的消费者与尚未验证的复杂 Markdown、模型缓存和动态桌面路径见[本批验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-assistant-summary-292-20261007.md)。
 
 
 ### Mods 执行型工具测试
@@ -1202,7 +1202,7 @@ const fixtureTool = buildTool({
 })
 ```
 
-需要在测试中替换 `call` 以观察取消或进度时，显式标注 `Tool<typeof inputSchema, Output>`，保留 executor 的完整回调签名。这是仓库测试的内部构造方式；插件作者的公开工具接口仍见前面的 Mods API 用法。当前 query/tool 测试定义修正、保留的主动 abort 失败和官方真实终端差异见[验收记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-query-tool-fixtures-20261007.md)。
+需要在测试中替换 `call` 以观察取消或进度时，显式标注 `Tool<typeof inputSchema, Output>`，保留 executor 的完整回调签名。这是仓库测试的内部构造方式；插件作者的公开工具接口仍见前面的 Mods API 用法。当前 query/tool 测试定义修正、保留的主动 abort 失败和官方真实终端差异见[验收记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-query-tool-fixtures-20261007.md)。
 
 
 ### turn.step 主动取消与收尾
@@ -1223,8 +1223,8 @@ on('turn.step', async function* ($, e, next) {
 
 公开 stream 有有限的取消收尾时间，应及时结束并清理资源；显式 iterator `return()` 和 runtime disposal 会立即开始取消并等待清理。没有完整消费 `next(e)` 的 hook 必须返回合法 `TurnStepResult`，省略返回会诊断并回退，取消后不会因此再发主模型请求。真实 hook/模型错误仍保留错误信息，不因为 signal 已取消就全部吞掉。
 
-合法返回、协作取消、缺少返回、真实异常与模型清理的测试、官方源码依据和终端对照见[主动取消专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-stream-abort-parity-292-20261007.md)。前一批记录的 self-abort 缺口由此专项继续验收；远程 attach/detach、完整 UI/diff/G5 和全量 WIP 的结果另行记录。
+合法返回、协作取消、缺少返回、真实异常与模型清理的测试、官方源码依据和终端对照见[主动取消专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-stream-abort-parity-292-20261007.md)。前一批记录的 self-abort 缺口由此专项继续验收；远程 attach/detach、完整 UI/diff/G5 和全量 WIP 的结果另行记录。
 
 ---
 
-本页由 [docs/features/mods.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/mods.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/mods.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/mods.md) 自动同步，请在仓库中修改。

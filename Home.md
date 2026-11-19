@@ -10,14 +10,14 @@
 
 本 fork 与官方 Claude Code、Codex、opencode、pi、oh-my-pi 跑同一批真实任务（办公、研究、编码、运维、Lean 证明，每类一短一长，另有 ssh / Kubernetes 真实环境排障；每格 3 次，2026-11-07）。命中率 = 缓存读 ÷ 全部输入，按 token 加权。
 
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 可切换横轴、悬停查看明细的[交互版散点图](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)。
 
@@ -99,14 +99,14 @@ Screens come from `./built-claude` rebuilt from the dev branch (`make build`), r
 
 This fork runs the same real tasks as the official Claude Code, Codex, opencode, pi and oh-my-pi (office, research, coding, ops and Lean proofs, one short and one long per category, plus troubleshooting real ssh / Kubernetes environments; 3 runs per cell, 2026-11-07). Hit rate = cache reads ÷ all input, weighted by tokens.
 
-![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm) lets you switch the x-axis and hover for details.
 
@@ -189,14 +189,14 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 
 本 fork 與官方 Claude Code、Codex、opencode、pi、oh-my-pi 跑同一批真實任務（辦公、研究、編碼、運維、Lean 證明，每類一短一長，另有 ssh / Kubernetes 真實環境排障；每格 3 次，2026-11-07）。命中率 = 快取讀 ÷ 全部輸入，按 token 加權。
 
-![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 可切換橫軸、懸停檢視明細的[互動版散點圖](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)。
 
@@ -272,4 +272,4 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 
 ---
 
-本页由 [docs/features/README.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/README.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/README.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/README.md) 自动同步，请在仓库中修改。
