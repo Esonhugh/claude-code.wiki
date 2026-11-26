@@ -70,18 +70,18 @@ Effort 是推理強度：同一個模型，effort 越高，回答前思考得越
 
 **1. 在 `/model` 里调。** 选模型的同时，用 `←` `→` 调整下方的 effort，`Enter` 确认，保存为以后的默认值：
 
-![/model 调整 effort](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-picker.png)
+![/model 调整 effort](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-picker.png)
 
 **2. 用命令切。** `/effort <档位>` 立即生效并保存；底部会短暂显示当前档位：
 
-![/effort 命令](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-command.png)
+![/effort 命令](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-command.png)
 
 - `/effort` 不带参数：打开调节条，`←` `→` 选档位，`Tab` 开关 Ultracode，`Enter` 保存，`s` 只用于本会话；
 - `/effort auto`（或 `unset`）：清除保存的值，回到模型默认。
 
 **3. 启动时指定。** `claude --effort ultracode`。欢迎画面会写出实际发给 API 的档位（`ultracode` 显示为 `xhigh`）：
 
-![启动时指定](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/effort-ultracode.png)
+![启动时指定](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/effort-ultracode.png)
 
 ## 给子代理单独指定
 
@@ -122,6 +122,8 @@ Claude 调用 Agent 工具时可以按次指定 `effort`，例如让搜索类子
 
 从旧版本升级时，如果原来只在用户设置里写了顶层 `effortLevel`，运行一次 `/effort <档位>` 就会按当前模型重新保存。用 ChatGPT 账号登录 OpenAI provider 时，可选档位和默认值来自账号的模型目录。
 
+环境变量 `CLAUDE_CODE_DISABLE_ULTRATHINK=1`（或 `true`）关闭 `ultrathink` 关键词，同官方 2.1.329：输入框不再高亮这个词、不再提示 `Effort set to high`，请求里也不再附带 ultrathink 的 effort 提示，「开了 ultrathink 时默认 effort 为 `medium`」这条规则也不再适用。本 fork 的默认构建没有打开 `ULTRATHINK` 功能，关键词本来就不生效，这个变量只在用 `CLAUDE_CODE_RECOVER_FEATURES=ULTRATHINK` 构建的 binary 上有作用。
+
 ## 和官方的区别
 
 - 你通过命令行、settings、环境变量指定的档位**原样发给 API**，不会按模型能力自动改写；`/model` 里可选的档位仍按模型能力显示。OpenAI provider 下也是这样：`ultra` 发 `ultra`，服务端不接受时显示 API 错误，用 `/effort` 换一档。
@@ -133,4 +135,4 @@ Claude 调用 Agent 工具时可以按次指定 `effort`，例如让搜索类子
 
 ---
 
-本页由 [docs/features/effort.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/effort.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/effort.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/effort.md) 自动同步，请在仓库中修改。

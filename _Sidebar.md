@@ -16,6 +16,7 @@
 - [Codex Apps](Codex-Apps)
 - [自动压缩窗口](Compaction)
 - [调试日志](Debugging)
+- [桌面应用（Electron，实验性）](Desktop-App)
 - [/diff 视图](Diff-View)
 - [Direct Connect](Direct-Connect)
 - [Effort 档位](Effort)
