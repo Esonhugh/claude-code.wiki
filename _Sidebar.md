@@ -46,6 +46,7 @@
 - [用量、成本与状态](Usage-And-Cost)
 - [VS Code 插件](Vscode-Extension)
 - [Claude Web 项目：协调者与任务](Web-Projects)
+- [Claude Web 会话配置与配置方案](Web-Session-Config)
 - [Claude Web 界面导览](Web-Ui-Tour)
 - [Claude Web（本地网页界面）](Web-Ui)
 - [Dynamic Workflow](Workflows)
