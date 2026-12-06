@@ -20,6 +20,7 @@
 - [/diff 视图](Diff-View)
 - [Direct Connect](Direct-Connect)
 - [Effort 档位](Effort)
+- [Google Gemini provider](Gemini-Provider)
 - [自主 Goal](Goal)
 - [Hooks 事件、匹配与输出校验](Hooks)
 - [快捷键与 Vim 模式](Keybindings-Vim)
