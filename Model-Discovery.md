@@ -56,11 +56,11 @@ claude
 
 **2. 打开 `/model`。** 网关的模型排在内置模型后面，标 `From gateway`；网关标记为 hidden 的模型会显示 `(Hidden)`：
 
-![网关模型](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/model-discovery-picker.png)
+![网关模型](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/model-discovery-picker.png)
 
 **3. 选中后回车**，之后的请求就发给这个模型，并保存为新会话的默认值：
 
-![已切换](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/model-discovery-selected.png)
+![已切换](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/model-discovery-selected.png)
 
 ## OpenAI 兼容网关
 
@@ -81,7 +81,7 @@ OpenRouter 等服务按普通 OpenAI 兼容地址使用即可，没有专门的�
 
 - 模型列表按「provider + 网关地址 + 账号 / 凭据」分别缓存，换网关、换账号不会串用别人的列表。
 - 请求失败、超时时保留上次的列表，但只有身份完全一致才会显示；网关明确返回空列表时清空。
-- `/login` 保存的官方 key 和 `CLAUDE_CODE_OAUTH_TOKEN` **不会**发给自定义网关；可信的 `apiKeyHelper` 可以提供网关凭据。
+- Claude.ai 订阅 OAuth 凭据（含 `CLAUDE_CODE_OAUTH_TOKEN`）**不会**发给自定义网关；未启用 Claude.ai 订阅登录时，`/login` 或 Web / Desktop 保存的 API key（含 macOS 钥匙串托管 key）、环境变量、settings 中的凭证以及可信的 `apiKeyHelper` 均可用于自定义网关模型发现。
 - 网关缓存独立存放，不会覆盖官方模型数据，失败时也不会回退去请求官方。
 
 ## 设置
@@ -90,7 +90,7 @@ OpenRouter 等服务按普通 OpenAI 兼容地址使用即可，没有专门的�
 | --- | --- | --- |
 | `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | `0` | 关闭 Anthropic 网关模型发现（默认开启） |
 | `ANTHROPIC_BASE_URL` | URL | 网关地址，请求 `${ANTHROPIC_BASE_URL}/v1/models` |
-| `ANTHROPIC_AUTH_TOKEN` / `ANTHROPIC_API_KEY` | 字符串 | 认证；两者都有时优先前者 |
+| `ANTHROPIC_AUTH_TOKEN` / `ANTHROPIC_API_KEY` | 字符串 | 认证；两者都有时优先前者；网关拒绝 `x-api-key` 时自动回退 `Authorization: Bearer`；未设环境变量时复用 `/login` 或 Web/Desktop 保存的 key |
 | `ANTHROPIC_CUSTOM_HEADERS` | header 列表 | 额外 header，大小写不敏感地覆盖默认值 |
 
 ## 说明
@@ -99,4 +99,4 @@ OpenRouter 等服务按普通 OpenAI 兼容地址使用即可，没有专门的�
 
 ---
 
-本页由 [docs/features/model-discovery.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/model-discovery.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/model-discovery.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/model-discovery.md) 自动同步，请在仓库中修改。

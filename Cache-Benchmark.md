@@ -171,15 +171,15 @@ pi 与 opencode 另用 Claude API key 跑了一组 `claude-sonnet-5-5`（见第 
 
 颜色区分 CLI，形状区分账号类型：实心圆 = Claude 订阅（OAuth），菱形 = ChatGPT 订阅（OAuth），空心圆 = Claude API key。Claude 订阅与 API key 都用 `claude-sonnet-5-5`，ChatGPT 订阅用 `gpt-6.1-sol`。每个大点 = 11 题 × 3 次；dsh ChatGPT 账号 32 次（1 次 WebSocket 断线未计入）。
 
-![每任务 token 与缓存命中率：7 个 CLI 共 12 个账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![每任务 token 与缓存命中率：7 个 CLI 共 12 个账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 token 与缓存命中率：7 个 CLI 共 12 个账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![每任务 token 与缓存命中率：7 个 CLI 共 12 个账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
 - 前沿上的 6 个点：pi（Claude API）21k / 73.4%、pi（ChatGPT）37k / 84.0%、dsh（Claude API）69k / 88.7%、Codex 80k / 88.8%、opencode（ChatGPT）82k / 89.2%、oh-my-pi（Claude API）101k / 92.0%。
 - 更优区域（token 不高于中位数 80.7k 且命中率不低于中位数 87.6%）里是 dsh（Claude API）和 Codex。本仓库 Claude 账号 73k / 87.1% 与官方 81k / 87.3% 都在区域边缘，二者命中率相差 0.2 个百分点，在噪声范围内。
 - pi 的提示只有约 2.7k，token 最少但新内容占比大，命中率最低；opencode 在 Claude API key 下 92k / 79.2%，两项都落后于同模型的其他 CLI。
 
-![每任务 API 等价花费与缓存命中率：12 个 CLI × 账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![每任务 API 等价花费与缓存命中率：12 个 CLI × 账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 API 等价花费与缓存命中率：12 个 CLI × 账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![每任务 API 等价花费与缓存命中率：12 个 CLI × 账号组合的散点，含 6 类任务的分项点、Pareto 前沿与更优区域](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 花费的计法：所有账号都按同一张公开 API 价目表换算每次 run 的 usage（价格见「口径」），再取平均。ChatGPT 订阅（OAuth）用 `gpt-6.1-sol` 的 OpenAI 价；Claude API key 用 `claude-sonnet-5-5` 的 Anthropic 价，缓存写按各 CLI 实际写入的档位计（本仓库与官方 1 小时，其他 CLI 5 分钟）；本仓库与官方的 Claude 订阅（OAuth）也按同一张 Anthropic 价目表换算。两种订阅本身是包月，实际账单不按 token 计，这里的金额只用于横向比较。两种模型价格不同，跨模型（Claude 侧对 ChatGPT 侧）只看相对位置。
 
@@ -204,16 +204,16 @@ effort 取代理日志里请求实际携带的值；dsh 的 ChatGPT 请求没有
 - ChatGPT 侧缓存读只收输入价的 1/20，各 CLI 差距被压小：pi $0.041、Codex $0.047、本仓库 $0.050、opencode $0.059、dsh $0.073、oh-my-pi $0.079。本仓库比 Codex 贵 6%，差在新会话第一个请求的未缓存部分（6.3k 对 2.7k）。
 - 前沿：pi（ChatGPT）$0.041 / 84.0%、Codex $0.047 / 88.8%、opencode（ChatGPT）$0.059 / 89.2%、dsh（ChatGPT）$0.073 / 89.9%、oh-my-pi（Claude API）$0.091 / 92.0%。更优区域（花费不高于中位数 $0.075 且命中率不低于中位数 87.6%）里是 Codex、opencode 与 dsh 的 ChatGPT 账号；Claude 侧的点都在中位数右边，是两种模型价目不同造成的。
 
-![按任务类型：每类一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-by-type-light.png#gh-light-mode-only)
-![按任务类型：每类一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-by-type-dark.png#gh-dark-mode-only)
+![按任务类型：每类一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-by-type-light.png#gh-light-mode-only)
+![按任务类型：每类一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-by-type-dark.png#gh-dark-mode-only)
 
 - 同一 CLI 在不同任务类型之间的位置变化，大于同一类型里 CLI 之间的差距。
 - Claude 订阅（本仓库、官方）在研究、运维、Lean 三类处于前沿或贴近前沿；编码类两者都是 81%，低于 ChatGPT 订阅的 83–91%。
 - 排障（ssh / Kubernetes 4 题）：oh-my-pi（Claude API）91k / 92.2% 命中最高；本仓库 Claude 95k / 89.9% 与官方 99k / 90.0% 持平；本仓库 ChatGPT 76k / 79.5%，低于 Codex 127k / 90.0%。
 - Claude API key 的 opencode 在研究、编码、运维、Lean 四类比同模型的 Claude 订阅低 9–18 个百分点；办公类命中率接近，但 token 是 205k。pi 在每一类都是 token 最少的点。
 
-![交互、多代理与长闲置场景：每个场景一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-scenarios-light.png#gh-light-mode-only)
-![交互、多代理与长闲置场景：每个场景一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-scenarios-dark.png#gh-dark-mode-only)
+![交互、多代理与长闲置场景：每个场景一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-scenarios-light.png#gh-light-mode-only)
+![交互、多代理与长闲置场景：每个场景一个面板的 token 与命中率散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-scenarios-dark.png#gh-dark-mode-only)
 
 - 6 轮交互：前沿是 pi（Claude API）60k / 90.4%、opencode（Claude API）176k / 90.4%、本仓库 Claude TUI 235k / 94.8%、官方 640k / 97.3%。官方命中率最高，但 token 是本仓库的 2.7 倍。Web 只有本仓库有，其他 CLI 没有 Web 界面。
 - SDK 4 轮：本仓库 Claude 133k / 92.1% 在前沿上，官方 155k / 92.5%。
@@ -222,8 +222,8 @@ effort 取代理日志里请求实际携带的值；dsh 的 ChatGPT 请求没有
 
 ### 1. 总体命中率
 
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
 CLI 模式（`-p` / `exec` / `run`），每个 CLI 33 次，表中 token 为每次 run 的平均值：
 
@@ -264,8 +264,8 @@ opencode 的第一个请求是生成标题的小请求；它第一个带工具�
 
 ### 2. 短任务与长任务
 
-![短任务与长任务的命中率](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-short-long-light.png#gh-light-mode-only)
-![短任务与长任务的命中率](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-short-long-dark.png#gh-dark-mode-only)
+![短任务与长任务的命中率](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-short-long-light.png#gh-light-mode-only)
+![短任务与长任务的命中率](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-short-long-dark.png#gh-dark-mode-only)
 
 | CLI | 短任务（15 次） | 长任务（18 次） |
 | --- | --- | --- |
@@ -280,8 +280,8 @@ opencode 的第一个请求是生成标题的小请求；它第一个带工具�
 
 ### 3. 按任务类型
 
-![按任务类型的命中率热力图](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-by-type-light.png#gh-light-mode-only)
-![按任务类型的命中率热力图](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-by-type-dark.png#gh-dark-mode-only)
+![按任务类型的命中率热力图](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-by-type-light.png#gh-light-mode-only)
+![按任务类型的命中率热力图](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-by-type-dark.png#gh-dark-mode-only)
 
 每个任务 × CLI（命中率 · 平均总 token · 平均用时，各 3 次）：
 
@@ -303,8 +303,8 @@ pi 在短任务和研究题上命中率低，是因为它的系统提示与工�
 
 ### 4. 交互与多轮
 
-![TUI 6 轮交互的总 token](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tui-tokens-light.png#gh-light-mode-only)
-![TUI 6 轮交互的总 token](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tui-tokens-dark.png#gh-dark-mode-only)
+![TUI 6 轮交互的总 token](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tui-tokens-light.png#gh-light-mode-only)
+![TUI 6 轮交互的总 token](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tui-tokens-dark.png#gh-dark-mode-only)
 
 | CLI | 模式 | 成功 | 命中率（单次范围） | 平均总 token | 未缓存输入 | 缓存读 | 缓存写 | 输出 | 首个 prompt | 平均 prompt | 请求数 | 平均 TTFT | 平均用时 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -331,8 +331,8 @@ pi 在短任务和研究题上命中率低，是因为它的系统提示与工�
 
 ### 5. 多代理协作
 
-![多代理协作的 token 倍数](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/multi-agent-light.png#gh-light-mode-only)
-![多代理协作的 token 倍数](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/multi-agent-dark.png#gh-dark-mode-only)
+![多代理协作的 token 倍数](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/multi-agent-light.png#gh-light-mode-only)
+![多代理协作的 token 倍数](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/multi-agent-dark.png#gh-dark-mode-only)
 
 | CLI | 方式 | 成功 | 平均总 token（单次范围） | 相对单代理 | 命中率 | 请求数 | 平均用时 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -360,8 +360,8 @@ Codex 与 opencode 用各自的子代理工具（Codex `spawn_agent`，0.167.0 �
 
 ### 6. 长时间闲置后的缓存
 
-![长时间闲置：每轮第一个请求的命中率](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/long-idle-light.png#gh-light-mode-only)
-![长时间闲置：每轮第一个请求的命中率](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/long-idle-dark.png#gh-dark-mode-only)
+![长时间闲置：每轮第一个请求的命中率](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/long-idle-light.png#gh-light-mode-only)
+![长时间闲置：每轮第一个请求的命中率](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/long-idle-dark.png#gh-dark-mode-only)
 
 同一会话 7 轮编码（读代码列 bug、修 bug、补测试、加两个 CLI 子命令、写 CHANGES.md、最后跑测试），轮间闲置 0 / 4 / 15 / 65 / 4 / 65 / 4 分钟，整个会话约 2.7 小时，用 SDK 多轮方式驱动（Claude Code 系 stream-json，Codex `exec resume`，pi 与 opencode `--continue`）。
 
@@ -492,8 +492,8 @@ dsh 0.2.2-rc.1 用 headless 模式（`dsh --profile headless --json`），模型
 
 上面的题组几乎全部 100% 通过，看不出成功率差别；这一节用公开基准测通过率。题目是 Terminal-Bench 2 ×8、SWE-bench Pro ×8、SpreadsheetBench ×4（共 20 题），15 个 CLI × 账号格，原版和扰动版各跑 3 次，每格 120 次、共 1,800 次 run。全部 run 在任务自己的容器里，每次全新 HOME，关闭 web search。数据采集于 2026-11-08 至 11-09。
 
-![公开基准：每任务 API 等价花费与通过率，15 个 CLI × 账号格的散点，含 3 个套件的分项点与 Pareto 前沿](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/public-pass-vs-cost-light.png#gh-light-mode-only)
-![公开基准：每任务 API 等价花费与通过率，15 个 CLI × 账号格的散点，含 3 个套件的分项点与 Pareto 前沿](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/public-pass-vs-cost-dark.png#gh-dark-mode-only)
+![公开基准：每任务 API 等价花费与通过率，15 个 CLI × 账号格的散点，含 3 个套件的分项点与 Pareto 前沿](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/public-pass-vs-cost-light.png#gh-light-mode-only)
+![公开基准：每任务 API 等价花费与通过率，15 个 CLI × 账号格的散点，含 3 个套件的分项点与 Pareto 前沿](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/public-pass-vs-cost-dark.png#gh-dark-mode-only)
 
 | CLI | 账号 | effort | 通过率 | TB2 / SWE-Pro / Spreadsheet | 平均总 token（单次范围） | 命中率 | API 等价花费 / 任务 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -570,4 +570,4 @@ dsh 0.2.2-rc.1 用 headless 模式（`dsh --profile headless --json`），模型
 
 ---
 
-本页由 [docs/features/cache-benchmark.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/cache-benchmark.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/cache-benchmark.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/cache-benchmark.md) 自动同步，请在仓库中修改。
