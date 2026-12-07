@@ -90,4 +90,4 @@ IDE 保存时交回 CRLF 换行的情况没有处理：`Edit` 按原文件的换
 
 ---
 
-本页由 [docs/features/vscode-extension.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/vscode-extension.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/vscode-extension.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/vscode-extension.md) 自动同步，请在仓库中修改。

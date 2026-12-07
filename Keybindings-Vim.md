@@ -43,7 +43,7 @@ This page covers three things:
 
 **1. 输入 `/keybindings`。** 第一次会生成 `~/.claude/keybindings.json`（里面是全部默认键位，按场景分组），并用你的 `$EDITOR` 打开：
 
-![keybindings.json](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/keybindings-vim-file.png)
+![keybindings.json](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/keybindings-vim-file.png)
 
 **2. 改你想改的那一行**，例如把 `ctrl+t` 从「切换待办列表」改成别的动作，或写 `null` 取消某个键。每组的 `context` 表示这组键在哪生效（`Chat` 是输入框，`Global` 是任何地方，`Scroll` 是全屏模式下滚动对话）。
 
@@ -62,7 +62,7 @@ Claude 正在回答时你也可以继续打字：
 
 下图是 Claude 还在思考时按 `Enter` 的效果：消息显示在输入框上方等待，下面提示 `ctrl+x ctrl+s to send now`，输入框提示可以按 `↑` 改：
 
-![排队中的消息](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/keybindings-vim-queued.png)
+![排队中的消息](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/keybindings-vim-queued.png)
 
 `Ctrl+Enter` 需要终端支持 Kitty 键盘协议。iTerm2、kitty、WezTerm、Ghostty、tmux、Windows Terminal、Warp 直接开启；其他终端启动时会发 `CSI ? u` 询问，终端回应了就同样开启（比官方多这一步），排队提示随之显示 `ctrl+enter`。终端不回应时用 `Ctrl+X Ctrl+S`，提示也显示这一个。另外 `Ctrl+J` 和 `Shift+Enter`、`Option+Enter` 一样是换行。
 
@@ -72,11 +72,11 @@ Claude 正在回答时你也可以继续打字：
 
 **2. 选择一段文字。** NORMAL 下光标放在 `(` 上，按 `v` 进入 VISUAL，再按 `%` 跳到配对的 `)`，整段括号内容被选中（反色），底部显示 `-- VISUAL --`：
 
-![VISUAL 选择](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/keybindings-vim-visual.png)
+![VISUAL 选择](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/keybindings-vim-visual.png)
 
 **3. 对选区操作。** 按 `d` 删除，只剩 `fix`：
 
-![删除选区](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/keybindings-vim-deleted.png)
+![删除选区](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/keybindings-vim-deleted.png)
 
 VISUAL 下还支持：移动光标扩展选区、`iw` / `i"` 等文本对象、`y` 复制、`c` / `s` 修改、`r` 替换、`~` / `u` / `U` 大小写、`p` / `P` 粘贴、`J` 合并行、`>` / `<` 缩进、`o` 跳到选区另一端。`V` 进入按行选择（`-- VISUAL LINE --`），`Esc` 或再按同一个键退出。
 
@@ -95,4 +95,4 @@ VISUAL 下还支持：移动光标扩展选区、`iw` / `i"` 等文本对象、`
 
 ---
 
-本页由 [docs/features/keybindings-vim.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/keybindings-vim.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/keybindings-vim.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/keybindings-vim.md) 自动同步，请在仓库中修改。

@@ -156,7 +156,7 @@ cat requests.jsonl | claude -p --input-format stream-json --output-format stream
 
 `session.attach` 和 `session.detach` 是观察事件：调用 `$.session.surfaces()` 已能看到更新后的 roster，`next(e)` 不负责提交连接，返回伪造 clientId、抛错或取消通知也不会回滚传输状态。终端 binding 不发 attach；session.end 的 detach 使用 `reason:'end'`。调试日志可查找 `[ModsUIClient]`。
 
-当前入口接通全部18类客户端控制，包括连接、绘制、回调、Client 模块、Pane、滚动、焦点及 prompt 控制。完整 UI/diff 继续实现与验收；已接通控制的有限对跑见下文专项。`answers` 接受官方 2.1.316 的六类名称（`ui_copy`、`ui_prompt_read`、`ui_prompt_fill`、`ui_prompt_paint`、`ui_prompt_suggest`、`ui_read_selection`），数组最多 6 项（重复值仍合法）。headless stream-json 会话中，插件的 `$.prompt.read` / `fill` / `suggest`、发往远程 surface 的 `$.ui.copy` 和 `$.ui.selection` 会以引擎请求发给声明了对应名称的客户端：只问第一个声明者，5 秒内未应答、回错误或无法解析时按“空输入框 / 未填入 / 未显示 / 未复制 / 无选区”结算；`ui_read_selection` 同时问所有声明者，取第一个非空选区。`ui_prompt_paint` 只被接受，fork 尚无 `$.prompt.paint`，不会发出。`--sdk-url` 远程传输不发这些请求（#511）。实际 SDK 协议对照与限制见 [远程连接专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-remote-roster-292-20261007.md)，作者事件定义见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
+当前入口接通全部18类客户端控制，包括连接、绘制、回调、Client 模块、Pane、滚动、焦点及 prompt 控制。完整 UI/diff 继续实现与验收；已接通控制的有限对跑见下文专项。`answers` 接受官方 2.1.316 的六类名称（`ui_copy`、`ui_prompt_read`、`ui_prompt_fill`、`ui_prompt_paint`、`ui_prompt_suggest`、`ui_read_selection`），数组最多 6 项（重复值仍合法）。headless stream-json 会话中，插件的 `$.prompt.read` / `fill` / `suggest`、发往远程 surface 的 `$.ui.copy` 和 `$.ui.selection` 会以引擎请求发给声明了对应名称的客户端：只问第一个声明者，5 秒内未应答、回错误或无法解析时按“空输入框 / 未填入 / 未显示 / 未复制 / 无选区”结算；`ui_read_selection` 同时问所有声明者，取第一个非空选区。`ui_prompt_paint` 只被接受，fork 尚无 `$.prompt.paint`，不会发出。`--sdk-url` 远程传输不发这些请求（#511）。实际 SDK 协议对照与限制见 [远程连接专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-remote-roster-292-20261007.md)，作者事件定义见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
 
 ### SDK 远程绘制与 Client 模块
 
@@ -172,7 +172,7 @@ Button / Input / Select 回执的 press 含 plugin 和 opaque handle。将它们
 
 桌面 Client 节点通过 client.plugin 标识所有者，client_modules 给出插件到模块包 hash 的映射。用 ui_client_module 查询 {plugin,hash,modules,runtime,limits,files}。宿主从已准入的源快照编译和重写 import，模块由外部 surface 执行；不得将包中的源代码当成宿主 hook 运行。随包返回官方 2.1.292 的固定 surface runtime/types 数据，hash 包含文件、模块清单和 limits。
 
-调试日志 `[ModsUIRemote]` 记录 surface/component/instance/drawing、hooked 和 rewritten，不新增 props 正文日志。实际三方回执、来源和边界见 [远程绘制专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-render-bridge-292-20261007.md)。客户端浏览器挂载、focus 及五类 responder 仍需独立完成和验收；Pane/scroll 见后续专项，Client 交互、消息和故障见后续专项。
+调试日志 `[ModsUIRemote]` 记录 surface/component/instance/drawing、hooked 和 rewritten，不新增 props 正文日志。实际三方回执、来源和边界见 [远程绘制专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-render-bridge-292-20261007.md)。客户端浏览器挂载、focus 及五类 responder 仍需独立完成和验收；Pane/scroll 见后续专项，Client 交互、消息和故障见后续专项。
 
 
 ### 外部 Client 的交互与消息
@@ -193,7 +193,7 @@ Button / Input / Select 回执的 press 含 plugin 和 opaque handle。将它们
 bun test --no-env-file ./src/services/mods/remoteUiClient.test.ts ./src/services/mods/remoteUiRender.test.ts
 ```
 
-真实官方/候选/完整工作区的验证和未完成范围见 [Client 交互验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-client-events-292-20261007.md)。当前接通 18 类客户端控制和 ui_invalidate/ui_panes/ui_scroll/ui_focus；有限官方对跑及验收边界见[远程编辑与焦点专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-remote-composer-292-20261008.md)。五类 responder、完整浏览器 Client 和官方 diff viewer 流程继续闭合。
+真实官方/候选/完整工作区的验证和未完成范围见 [Client 交互验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-client-events-292-20261007.md)。当前接通 18 类客户端控制和 ui_invalidate/ui_panes/ui_scroll/ui_focus；有限官方对跑及验收边界见[远程编辑与焦点专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-remote-composer-292-20261008.md)。五类 responder、完整浏览器 Client 和官方 diff viewer 流程继续闭合。
 
 
 ### 外部 Client 故障与恢复
@@ -219,7 +219,7 @@ bun test --no-env-file ./src/services/mods/remoteUiFault.test.ts ./src/services/
 make check-mods-control-types
 ```
 
-原生回执、故障文本、恢复次数与取消顺序的证据见 [Client 故障验收](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-client-fault-292-20261007.md)。此项不替代完整浏览器 Client、终端内部故障、官方 diff viewer 或全部 Mods 兼容验收。
+原生回执、故障文本、恢复次数与取消顺序的证据见 [Client 故障验收](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-client-fault-292-20261007.md)。此项不替代完整浏览器 Client、终端内部故障、官方 diff viewer 或全部 Mods 兼容验收。
 
 官方作者说明见 [Anthropic Mods 概览](https://code.claude.com/docs/en/plugins/mods/overview) 与 [Mods 接口参考](https://code.claude.com/docs/en/plugins/mods/reference)。接口参考将 ui.fault 定义为 Client 加载、绘制或运行失败的观察事件；本项目的具体类型与传输行为以固定官方版本的声明和专项验收为依据。
 
@@ -240,7 +240,7 @@ on('session.start', async ($, e, next) => {
 
 重载后的模块能查询仍在引擎中的自有 pane。准备阶段的开关操作在新代次发布时生效，旧绘制回调随后失效。`ui.panes` hook 收到冻结的空参数，可返回 `{value: panes}` 或 `{deny: 'reason'}`。TypeScript 方法无参数，返回 `Promise<readonly UiPane[]>`；Worker 中的结果是独立副本，修改它不会改变引擎状态。JavaScript 的额外便捷调用参数会被忽略。
 
-无终端 SDK 会话也支持 pane 登记与查询，外部客户端另行请求 ui_render 绘制内容。作者接口见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)，精确验证结果见[自有 pane 查询专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-pane-list-292-20261007.md)。
+无终端 SDK 会话也支持 pane 登记与查询，外部客户端另行请求 ui_render 绘制内容。作者接口见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)，精确验证结果见[自有 pane 查询专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-pane-list-292-20261007.md)。
 
 
 ### SDK Pane 控制
@@ -261,7 +261,7 @@ on('session.start', async ($, e, next) => {
 
 `ui_close` 以 person 来源经过 `ui.close` hooks，回复 `{closed:true|false}`；拒绝关闭或重复关闭仍在处理的 pane 时为 `false`。不存在的 ID 返回 `true`。已关闭 pane 的外部回调与 Client 地址随后失效。同 ID 更新保留最初的插件归属，并替换可选标题、行列和行为属性；跨插件更新不让调用者在 `$.ui.panes()` 中取得该记录。
 
-作者接口和安装版本声明的取用规则见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。本批对照与边界见 [SDK Pane 专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-pane-controls-292-20261007.md)；远程 focus、prompt edit/autocomplete 见后续用法；五类 responder 和完整 UI/diff 流程仍需独立验收。
+作者接口和安装版本声明的取用规则见 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。本批对照与边界见 [SDK Pane 专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-pane-controls-292-20261007.md)；远程 focus、prompt edit/autocomplete 见后续用法；五类 responder 和完整 UI/diff 流程仍需独立验收。
 
 
 ### SDK 远程滚动与插件定位
@@ -276,7 +276,7 @@ Pane 必须已经登记且处于可放置状态；AbovePrompt 的 `instance_id` 
 
 无终端会话中的插件 `$.ui.scroll({to:"end",in:"pane-1"})`、`to:"start"` 或 `to:{key:"item"}` 共用这份状态；控件定位只查找所属插件的 `keyed` 行，支持 `block:"nearest"|"start"|"center"|"end"`。外部界面收到 `system/ui_scroll` 后应用该位置，`follow_end:true` 表示继续跟随末尾。人的滚动报告不会生成同名推送。插件在报告处理期间移动窗口后，原报告会以 `the window moved meanwhile` 拒绝，避免覆盖新位置；排队的普通报告合并增量，控制取消仍保留回执。
 
-`[ModsUIRemote] ui.scroll` 调试日志记录站点、客户端、来源、增量、结果位置与拒绝原因。运行 `bun test --no-env-file ./src/services/mods/remoteUiScroll.test.ts`，完整证据见[滚动专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-remote-scroll-292-20261008.md)。`ui_focus` 和 prompt edit/autocomplete 的用法与对跑见后续章节；五类 responder、浏览器 Client 和完整官方 diff viewer 继续闭合验收；终端滚动继续走既有宿主路径。作者契约参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
+`[ModsUIRemote] ui.scroll` 调试日志记录站点、客户端、来源、增量、结果位置与拒绝原因。运行 `bun test --no-env-file ./src/services/mods/remoteUiScroll.test.ts`，完整证据见[滚动专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-remote-scroll-292-20261008.md)。`ui_focus` 和 prompt edit/autocomplete 的用法与对跑见后续章节；五类 responder、浏览器 Client 和完整官方 diff viewer 继续闭合验收；终端滚动继续走既有宿主路径。作者契约参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
 
 
 ### SDK 远程草稿编辑与补全
@@ -320,8 +320,8 @@ bun test --no-env-file ./src/services/mods/remoteUiPrompt.test.ts ./src/services
 make check-mods-control-types
 ```
 
-`--debug --debug-file /absolute/path/debug.log` 的 `[ModsRemotePrompt]` 与 `[ModsUIRemote]` 记录客户端、站点、来源、长度/位置和拒绝原因。宿主 capability 异常的 Proxy/getter 安全提取见[异常边界专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-capability-error-audit-20261008.md)。本批真实原生对跑与完整发布门禁分别记录在[编辑和焦点专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-remote-composer-292-20261008.md)；完整 terminal/diff/浏览器生命周期仍需闭合。作者接口参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
+`--debug --debug-file /absolute/path/debug.log` 的 `[ModsRemotePrompt]` 与 `[ModsUIRemote]` 记录客户端、站点、来源、长度/位置和拒绝原因。宿主 capability 异常的 Proxy/getter 安全提取见[异常边界专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-capability-error-audit-20261008.md)。本批真实原生对跑与完整发布门禁分别记录在[编辑和焦点专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-remote-composer-292-20261008.md)；完整 terminal/diff/浏览器生命周期仍需闭合。作者接口参考 [Anthropic Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)。
 
 ---
 
-本页由 [docs/features/mods-sdk-client.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/mods-sdk-client.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/mods-sdk-client.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/mods-sdk-client.md) 自动同步，请在仓库中修改。
