@@ -207,7 +207,7 @@ Advisor 讓主模型在關鍵節點向另一個模型請教：動手之前、卡
 | 远程（CCR）会话 | 恢复时还原顾问选择 | 不还原 |
 | 本地 advisor | 没有 | 服务端顾问用不了时代为回答，见[本地 advisor](#本地-advisor) |
 
-实现细节和完整的差异表见 [`docs/plan/advisor.md`](https://github.com/Esonhugh/claude-code/blob/dev/docs/plan/advisor.md)。
+实现细节和完整的差异表见 [`docs/plan/advisor.md`](https://github.com/Esonhugh/claude-code/blob/master/docs/plan/advisor.md)。
 
 ## 说明
 
@@ -224,4 +224,4 @@ Advisor 讓主模型在關鍵節點向另一個模型請教：動手之前、卡
 
 ---
 
-本页由 [docs/features/advisor.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/advisor.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/advisor.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/advisor.md) 自动同步，请在仓库中修改。

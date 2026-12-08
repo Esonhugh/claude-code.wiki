@@ -53,11 +53,11 @@ Claude 每轮可能调用很多工具，画面很长。`/focus` 打开后，每�
 
 关闭时（默认）：
 
-![focus 关闭](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/session-commands-focus-off.png)
+![focus 关闭](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/session-commands-focus-off.png)
 
 `/focus` 打开后，同一轮变成一行摘要，末尾显示 `2 messages hidden (/focus to show)`：
 
-![focus 打开](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/session-commands-focus-on.png)
+![focus 打开](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/session-commands-focus-on.png)
 
 `/focus off` 恢复。选择会保存，下次启动沿用；也可以在 settings 里用 `viewMode` 指定启动时的视图。
 
@@ -65,11 +65,11 @@ Claude 每轮可能调用很多工具，画面很长。`/focus` 打开后，每�
 
 在一个仓库里开着会话，想去隔壁目录干活，不用退出重开。输入 `/cd ` 后会列出子目录，打几个字母按 `Tab` 补全：
 
-![/cd 补全](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/session-commands-cd-complete.png)
+![/cd 补全](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/session-commands-cd-complete.png)
 
 按 `Enter` 切换。新目录同时加入本会话允许访问的范围：
 
-![/cd 完成](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/session-commands-cd.png)
+![/cd 完成](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/session-commands-cd.png)
 
 切换后会话记录也搬到新目录对应的项目下（和官方 2.1.329 相同），所以退出后在新目录用 `claude -c` 能接上这个会话。此前记录留在启动目录，从新目录 `-c` 找不到。搬移失败时照常切换目录，记录留在原处继续写。
 
@@ -77,7 +77,7 @@ Claude 每轮可能调用很多工具，画面很长。`/focus` 打开后，每�
 
 对话越长越贵，到一定长度会自动压缩（把早期内容总结成摘要）。`/autocompact` 设置这个长度：
 
-![/autocompact](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/compaction-dialog.png)
+![/autocompact](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/compaction-dialog.png)
 
 - 不带参数打开对话框：`←` `→` 调整，`Enter` 应用；
 - 直接带值：`/autocompact 500k`、`/autocompact 200000`，或简写 `/autocompact 200`（范围 100k 到 1M）；
@@ -143,4 +143,4 @@ Claude 每轮可能调用很多工具，画面很长。`/focus` 打开后，每�
 
 ---
 
-本页由 [docs/features/session-commands.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/session-commands.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/session-commands.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/session-commands.md) 自动同步，请在仓库中修改。
