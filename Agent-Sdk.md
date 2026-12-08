@@ -90,7 +90,7 @@ result success $0.0003 完成。
 
 注意：TS SDK 的 `env` 会**整个替换**子进程环境，要写成 `{ ...process.env, CLAUDE_CODE_USE_OPENAI: '1' }`；Python SDK 的 `env` 是合并到当前环境上。
 
-可运行的示例在 [`examples/agent-sdk/`](https://github.com/Esonhugh/claude-code/blob/master/examples/agent-sdk/)，都通过环境变量 `CLAUDE_FORK_BIN` 找到 binary：
+可运行的示例在 [`examples/agent-sdk/`](https://github.com/Esonhugh/claude-code/blob/dev/examples/agent-sdk/)，都通过环境变量 `CLAUDE_FORK_BIN` 找到 binary：
 
 ```sh
 cd examples/agent-sdk
@@ -279,7 +279,7 @@ type RenderResponse = SDKControlUIResponseFor<typeof request>
 bun test --no-env-file ./src/entrypoints/sdk/controlSchemas.mods.test.ts ./src/entrypoints/sdk/controlSchemas.ssh.test.ts ./src/services/mods/remoteUiControl.test.ts
 ```
 
-协议定义覆盖其余远程控制及 system pane/scroll/focus 消息，当前 CLI 接通 `ui_attach` / `ui_detach` / `ui_render` / `ui_press` / `ui_input` / `ui_select` / `ui_client_module` / `ui_client_press` / `ui_message` / `ui_client_fault` 及 `ui_invalidate` 推送；Pane/scroll 的控制与推送见下文专项；元素 focus、prompt 控制和 focus 推送见下文新专项。18类客户端控制有运行入口，五类 responder 尚待完成；23类协议定义不代表23类功能均已验收。完整 UI/diff 继续单独验收。官方原生回执、字段限制与验证范围见[SDK UI 协议专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-sdk-ui-protocol-292-20261007.md)。
+协议定义覆盖其余远程控制及 system pane/scroll/focus 消息，当前 CLI 接通 `ui_attach` / `ui_detach` / `ui_render` / `ui_press` / `ui_input` / `ui_select` / `ui_client_module` / `ui_client_press` / `ui_message` / `ui_client_fault` 及 `ui_invalidate` 推送；Pane/scroll 的控制与推送见下文专项；元素 focus、prompt 控制和 focus 推送见下文新专项。18类客户端控制有运行入口，五类 responder 尚待完成；23类协议定义不代表23类功能均已验收。完整 UI/diff 继续单独验收。官方原生回执、字段限制与验证范围见[SDK UI 协议专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-sdk-ui-protocol-292-20261007.md)。
 
 
 ### SDK 动态 MCP stdio 参数
@@ -343,4 +343,4 @@ API 验证的期限为 5 秒，超时会取消请求并返回 `check_failed`；�
 
 ---
 
-本页由 [docs/features/agent-sdk.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/agent-sdk.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/agent-sdk.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/agent-sdk.md) 自动同步，请在仓库中修改。

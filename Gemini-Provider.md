@@ -134,4 +134,4 @@ CLAUDE_CODE_USE_GEMINI=1 \
 
 ---
 
-本页由 [docs/features/gemini-provider.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/gemini-provider.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/gemini-provider.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/gemini-provider.md) 自动同步，请在仓库中修改。

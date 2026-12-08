@@ -101,7 +101,7 @@ Claude 改了一堆檔案之後，你想知道它到底動了哪些地方。`/di
 
 只统计本会话里改过的文件。测试与生成文件（`/tests/`、`.test.`、`.min.`、`.bundle.`、`.generated.`、`/__snapshots__/`、lock 文件等）默认折叠为 `2 tests/generated (show)`；会话开始前就存在的改动折叠为 `+1 file edited before this session (show)`。
 
-![本会话 diff 面板](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/diff-view-session.png)
+![本会话 diff 面板](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/diff-view-session.png)
 
 ```text
                                                                      ✕
@@ -167,7 +167,7 @@ README.md                                                      [ ask ]
 
 第一行下方显示当前基准。`uncommitted (vs HEAD)` 把会话前的 `README.md` 一并算入（4 files changed +6 -2）；`branch vs master` 再加上分支提交里的 `src/util.ts`（与 `master` 的 merge-base 比较）：
 
-![分支基准](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/diff-view-branch.png)
+![分支基准](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/diff-view-branch.png)
 
 ```text
                                                                      ✕
@@ -186,7 +186,7 @@ src/util.ts                                                         +1
 
 `source: Current ▾` 是下拉框，点开后在同一行列出每一轮的快照（`Current  T2  T1`），选中某一轮后只看那一轮 Claude 改了什么，标题下显示该轮提示的开头：
 
-![按轮次查看](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/diff-view-turn.png)
+![按轮次查看](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/diff-view-turn.png)
 
 ```text
                                                                      ✕
@@ -215,7 +215,7 @@ Turn 1 "add a health endpoint"
 
 每个文件标题右侧的 `[ ask ]` 变成 `[ asked ✓ ]` 后，该文件的 diff 会随下一条提示一起发给模型，底部提示 `server.ts rides your next prompt (press asked ✓ to drop it)`；再点一次取消。发送后按钮恢复为 `[ ask ]`。diff 过长时截断并注明 `(The rest of this diff was cut: it did not fit in the prompt.)`。
 
-![ask 按钮](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/diff-view-ask.png)
+![ask 按钮](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/diff-view-ask.png)
 
 ### 窄终端
 
@@ -306,8 +306,8 @@ make build CLAUDE_CODE_BUILD_DIR=/tmp/new-claude-build
 
 `Ctrl+X B` 切换比较 base，`Ctrl+↑/↓` 滚动文件列表。Pane 的 action 在绘制提交阶段登记，重绘后使用当前 drawing；`[ModsPaneAction]` 调试日志记录动作、绘制代次及准入状态，不记录输入正文。提交时序回归可运行 `bun test ./src/components/ModsPane.actionCommit.test.tsx`。
 
-官方最新来源核对见 [Anthropic package metadata](https://registry.npmjs.org/@anthropic-ai/claude-code/latest)，使用背景见 [Anthropic plugins 文档](https://code.claude.com/docs/en/plugins)。此升级原样加载官方 2.1.295 diff 注册闭包，使用最新 dock 行数与滚动计算，移除旧版顶部留白。公开声明基线及完整 API/UI 对齐仍须独立验收，详见 `mods-test.md` 和 [diff 2.1.295 来源与边界](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-shipped-diff-295-20261010.md)。
+官方最新来源核对见 [Anthropic package metadata](https://registry.npmjs.org/@anthropic-ai/claude-code/latest)，使用背景见 [Anthropic plugins 文档](https://code.claude.com/docs/en/plugins)。此升级原样加载官方 2.1.295 diff 注册闭包，使用最新 dock 行数与滚动计算，移除旧版顶部留白。公开声明基线及完整 API/UI 对齐仍须独立验收，详见 `mods-test.md` 和 [diff 2.1.295 来源与边界](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-shipped-diff-295-20261010.md)。
 
 ---
 
-本页由 [docs/features/diff-view.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/diff-view.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/diff-view.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/diff-view.md) 自动同步，请在仓库中修改。
