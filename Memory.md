@@ -58,7 +58,7 @@ auto memory 是一個資料夾：每條記憶一個 `.md` 檔案，再加一個�
 
 **1. Claude 记下一件事。** 当它在对话里发现值得记住的信息（或者你直接说「记住……」），会写一个记忆文件，界面显示 `Wrote 1 memory`：
 
-![写入记忆](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/memory-wrote.png)
+![写入记忆](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/memory-wrote.png)
 
 记忆文件长这样，开头的 `description` 用来判断以后什么时候相关：
 
@@ -75,7 +75,7 @@ Staging deploys go to the fly.io app demo-staging; production is demo-prod.
 
 **2. 用 `/memory` 管理。** 这里可以打开编辑项目或个人的 CLAUDE.md，或打开 auto memory 文件夹直接改、删：
 
-![/memory](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/memory-menu.png)
+![/memory](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/memory-menu.png)
 
 **3. 退出时自动整理。** 把 `memory.extraction` 设为 `sessionEnd` 后，会话结束（退出、`/clear`、`/resume`）时后台会再过一遍这次对话，把漏记的内容补进记忆；默认关闭，退出不会多花时间。
 
@@ -109,15 +109,15 @@ Staging deploys go to the fly.io app demo-staging; production is demo-prod.
 
 **3. 使用：** Claude 调用 `Recall` 查找；下面一行 `Recalled 1 memory` 是根据你的消息自动附上的相关记忆：
 
-![Recall](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/memory-search.png)
+![Recall](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/memory-search.png)
 
 按 `ctrl+o` 可以看到附上的记忆内容：
 
-![自动附上的记忆](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/memory-recall.png)
+![自动附上的记忆](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/memory-recall.png)
 
 **4. 重建索引：** 检索模式下 `/memory` 多出一行索引：还没建过时显示「Build memory index · not built yet」（索引按需建立），建过后变成「Rebuild memory index」，显示索引了几个文件、多大、多久前建的；选它全量重建：
 
-![Rebuild memory index](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/memory-rebuild.png)
+![Rebuild memory index](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/memory-rebuild.png)
 
 ## 设置
 
@@ -156,4 +156,4 @@ Staging deploys go to the fly.io app demo-staging; production is demo-prod.
 
 ---
 
-本页由 [docs/features/memory.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/memory.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/memory.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/memory.md) 自动同步，请在仓库中修改。

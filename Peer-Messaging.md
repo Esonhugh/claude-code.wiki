@@ -58,13 +58,13 @@ claude --name builder      # 窗口 B
 
 **2. 在 builder 里 `/peers`**，能看到 reviewer：
 
-![/peers](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/peer-messaging-peers.png)
+![/peers](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/peer-messaging-peers.png)
 
 `/peers`（即 `/list-agents`）输出纯文本，不再是要按 Enter 或 Esc 关掉的对话框，`-p` 模式下也能用。第一行是本会话的名字，`This session: builder [<ref>] (the name other sessions use to message it)`，下面按需列出 `Subagents`、`Teammates`、`Other Claude sessions` 三组，每行是 `[状态]`、名字、类型或目录、`started …`。会话启动后马上就显示 `[idle]` 这样的状态，此前头 30 秒左右显示 `[unknown]`。都没有时显示 `No subagents, teammates or other Claude sessions — …`。
 
 **3. 让 builder 发消息。** 比如对 builder 说「测试通过后通知 reviewer 来看 api/server.ts」，它会调用 `SendMessage`。发送成功只代表**已放进对方收件箱**，不代表对方已处理：
 
-![发送](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/peer-messaging-send.png)
+![发送](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/peer-messaging-send.png)
 
 对话里这次调用显示为一行，和官方 2.1.329 相同：
 
@@ -74,7 +74,7 @@ claude --name builder      # 窗口 B
 
 **4. reviewer 收到**，显示发送者和内容，然后开始处理：
 
-![接收](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/peer-messaging-receive.png)
+![接收](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/peer-messaging-receive.png)
 
 收到的消息折成一行 `› Message from @builder: <消息首行> (ctrl+o to expand)`，按 `ctrl+o` 展开，显示 `@ builder❯` 和完整内容。此前显示两行 `Peer · builder` 加全文，不折叠。
 
@@ -172,4 +172,4 @@ claude --name reviewer
 
 ---
 
-本页由 [docs/features/peer-messaging.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/peer-messaging.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/peer-messaging.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/peer-messaging.md) 自动同步，请在仓库中修改。

@@ -45,17 +45,17 @@ A session with no profile and no settings of its own behaves exactly as before: 
 
 **第 2 步：用方案新建会话。** 起始页“◇”菜单里选方案，菜单按钮上改为显示方案名，发出第一条消息时会话按这个方案启动。
 
-![起始页选配置方案](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-session-config-picker.png)
+![起始页选配置方案](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-session-config-picker.png)
 
 **第 3 步：改一个会话的配置。** 左侧栏右键会话，选“会话配置”（按键 `C`）。弹窗上半部分换方案，下半部分是“本会话自己的设置”，覆盖方案里的同一项；设为“继承”的项沿用方案，方案里也没有的再沿用全局设置。底部一行“实际加载”是合并后的结果。
 
-![会话配置弹窗](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-session-config-dialog.png)
+![会话配置弹窗](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-session-config-dialog.png)
 
 会话在运行时按钮是“保存并重启”：空闲的会话立即以 `--resume` 重启，对话不丢；正在回复的会话等这一轮结束再重启。没在运行的会话保存后，下次启动时生效。
 
 **第 4 步：给项目的协调者指定方案。** 项目设置（右键项目 → 项目设置）里的“协调者配置方案”决定协调者和它派出的任务加载什么。保存后协调者空闲时立即重启，忙时等这一轮结束。
 
-![项目设置里的协调者配置方案](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-session-config-coordinator.png)
+![项目设置里的协调者配置方案](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-session-config-coordinator.png)
 
 ## 合并规则
 
@@ -89,4 +89,4 @@ MCP 列表里是这个会话启动时报告的服务器；还没报告过的服�
 
 ---
 
-本页由 [docs/features/web-session-config.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/web-session-config.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/web-session-config.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/web-session-config.md) 自动同步，请在仓库中修改。
