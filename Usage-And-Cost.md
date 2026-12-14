@@ -55,11 +55,11 @@ They are tabs of one panel (Status / Config / Usage / Stats); switch with `←` 
 
 **1. 看本次会话花了多少：** 输入 `/usage`。按模型列出输入、输出、缓存读写的 token 和对应费用（Claude 会在后台用小模型做标题、摘要等，所以常见两个模型）：
 
-![/usage](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/usage-and-cost-usage.png)
+![/usage](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/usage-and-cost-usage.png)
 
 **2. 看长期使用：** 按 `→` 到 Stats 分页（或直接 `/stats`）。`r` 切换时间范围（全部 / 7 天 / 30 天），`ctrl+s` 复制：
 
-![/stats](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/usage-and-cost-stats.png)
+![/stats](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/usage-and-cost-stats.png)
 
 **3. 在脚本里看：** `-p` 模式输出纯文本：
 
@@ -114,4 +114,4 @@ Usage:                 0 input, 0 output, 0 cache read, 0 cache write
 
 ---
 
-本页由 [docs/features/usage-and-cost.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/usage-and-cost.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/usage-and-cost.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/usage-and-cost.md) 自动同步，请在仓库中修改。

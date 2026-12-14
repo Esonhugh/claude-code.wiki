@@ -80,7 +80,7 @@ exit 0
 
 **3. 效果：** `rm -rf` 被拦下，脚本写到 stderr 的那句话原样交给 Claude；编辑照常进行：
 
-![hook 拦截命令](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-run.png)
+![hook 拦截命令](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-run.png)
 
 按 `Ctrl+O` 打开详细记录，能看到编辑后跑过的 PostToolUse hook：
 
@@ -96,11 +96,11 @@ exit 0
 
 `/hooks` 按事件列出每个 hook，标出来源（如 `[User]`）、matcher 和类型（只读；要修改请编辑 settings.json 或直接让 Claude 改）：
 
-![/hooks 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-menu.png)
+![/hooks 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-menu.png)
 
 选中一个 hook 按 Enter，能看到它的事件、matcher、来自哪个配置文件和完整命令：
 
-![/hooks 详情](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/hooks-detail.png)
+![/hooks 详情](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/hooks-detail.png)
 
 设置里写了 `"disableAllHooks": true` 时，`/hooks` 只显示停用页：标题 `Hooks`，副标题 `off · N hooks not running`（N 是已登记但不会运行的 hook 数）；如果是组织托管设置停用的，`off` 换成 `turned off by your organization`。
 
@@ -218,7 +218,7 @@ OpenAI provider 的 `apply_patch` 工具在 `PreToolUse` / `PostToolUse` / `Post
 
 ## 异步 hook
 
-`"async": true` 的 hook 在后台运行，不等它结束；`"asyncRewake": true` 的 hook 在后台运行，结束时如果退出码是 `2`，会显示 `Stop hook feedback`，并把它的输出交给 Claude 继续处理。
+`"async": true` 的 hook 在后台运行，不等它结束；`"asyncRewake": true` 的 hook 在后台运行，结束时如果退出码是 `2`，会显示 `"rewakeSummary"`（默认 `Stop hook feedback`），并按 `"rewakeMessage"`（默认 `Stop hook blocking error from command "..."`）把它的输出交给 Claude 继续处理（command hook 配置同时兼容 `"holdsTools"` 字段）。
 
 - `claude -p` 结束时，还没跑完的 `async` hook 会被终止，后面的命令不再执行。
 - 单次 `claude -p`（不是 `--input-format stream-json`）没有下一轮可以唤醒，所以 `asyncRewake` hook 改为同步运行，等它跑完再结束。
@@ -263,4 +263,4 @@ OpenAI provider 的 `apply_patch` 工具在 `PreToolUse` / `PostToolUse` / `Post
 
 ---
 
-本页由 [docs/features/hooks.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/hooks.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/hooks.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/hooks.md) 自动同步，请在仓库中修改。
