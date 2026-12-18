@@ -10,14 +10,14 @@
 
 本 fork 与官方 Claude Code、Codex、opencode、pi、oh-my-pi 跑同一批真实任务（办公、研究、编码、运维、Lean 证明，每类一短一长，另有 ssh / Kubernetes 真实环境排障；每格 3 次，2026-11-07）。命中率 = 缓存读 ÷ 全部输入，按 token 加权。
 
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI 模式命中率：每个 CLI 33 次 run 的平均值与分布](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![每任务 token 与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![每任务 API 等价花费与缓存命中率的散点](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 可切换横轴、悬停查看明细的[交互版散点图](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)。
 
@@ -73,7 +73,7 @@
 |  | [快捷键与 Vim 模式](Keybindings-Vim) | 自己改快捷键、回合中途排队或立即插话、在输入框里用 Vim 的选择和括号跳转 |
 |  | [自定义 UI / Branding 与 Status line](Branding) | 改界面上显示的产品名、换掉 Logo 的 ASCII 图，用自己的脚本定制底部状态栏 |
 |  | [/diff 视图](Diff-View) | 全屏右侧 diff 面板：会话 / 未提交 / 分支三种基准、按轮次回看、把单个文件 diff 附到下一条提示 |
-|  | [Claude Web](Web-Ui) | `claude web` 在浏览器里用 Claude Code：公式、Mermaid、代码和 diff 按网页渲染，上传并预览 PDF / Office 文档、在图片和代码上直接评论，回合中途插话或立刻打断，右侧面板看状态、agent、终端抽屉、workflow 看板和后台任务，网页里切换 OAuth / API key；默认只监听本机，局域网访问需显式开启 |
+|  | [Claude Web](Web-Ui) | `claude web` 在浏览器里用 Claude Code：公式、Mermaid、代码和 diff 按网页渲染，上传并预览 PDF / Office 文档、在图片和代码上直接评论，回合中途插话或立刻打断，右侧面板看状态、可视化上下文分析（`/context` 环形构成、逐轮轨迹与浏览器下钻）、agent、交互式终端、workflow 看板和后台任务，网页里切换 OAuth / API key；默认只监听本机，局域网访问需显式开启 |
 |  | [Claude Web 界面导览](Web-Ui-Tour) | 按一次真实操作的顺序一步一张截图：改代码、确认命令、Status、后台 agent、`@` 发消息、排队插话、终端、workflow、文件评论、项目与任务看板、深色外观 |
 |  | [Claude Web 项目](Web-Projects) | 在 `claude web` 里建项目：协调者把活拆成任务派给多个 worker 并行做，右侧看每个任务的过程、批准、发消息、停止和审阅；项目和任务存在本机 SQLite，重启后能接着聊 |
 |  | [Claude Web 会话配置](Web-Session-Config) | 每个 `claude web` 会话单独选插件（含 Mod）、MCP 服务器、channel 和是否运行 hooks，不改全局设置；常用组合存成配置方案，起始页新建会话时选用，项目协调者也可指定；Channels 弹窗显示哪个会话在接收消息 |
@@ -102,14 +102,14 @@ Screens come from `./built-claude` rebuilt from the dev branch (`make build`), r
 
 This fork runs the same real tasks as the official Claude Code, Codex, opencode, pi and oh-my-pi (office, research, coding, ops and Lean proofs, one short and one long per category, plus troubleshooting real ssh / Kubernetes environments; 3 runs per cell, 2026-11-07). Hit rate = cache reads ÷ all input, weighted by tokens.
 
-![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI-mode hit rate: mean and spread over 33 runs per CLI](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![Tokens per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![API-equivalent cost per task against cache hit rate](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm) lets you switch the x-axis and hover for details.
 
@@ -165,7 +165,7 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 |  | [Keybindings and Vim mode](Keybindings-Vim) | Change keybindings, queue or interject mid-turn, and use Vim selection and bracket jumps in the input box |
 |  | [Custom UI / branding and status line](Branding) | Change the product name shown in the UI, replace the ASCII logo, and customise the bottom status line with your own script |
 |  | [/diff view](Diff-View) | A fullscreen diff panel on the right: session, uncommitted or branch baselines, review by turn, attach one file's diff to the next prompt |
-|  | [Claude Web](Web-Ui) | `claude web` puts Claude Code in the browser: math, Mermaid, code and diffs rendered as web content, PDF / Office upload and preview, comments on images and code, interject or stop mid-turn, a right panel for status, agents, the terminal drawer, the workflow board and background tasks, OAuth / API key switching in the page; listens only on localhost unless LAN access is turned on explicitly |
+|  | [Claude Web](Web-Ui) | `claude web` puts Claude Code in the browser: math, Mermaid, code and diffs rendered as web content, PDF / Office upload and preview, comments on images and code, interject or stop mid-turn, a right panel for status, visual context inspector (`/context` token breakdown, turn trajectory & drill-down browser), agents, interactive terminal, workflow board and background tasks, OAuth / API key switching in the page; listens only on localhost unless LAN access is turned on explicitly |
 |  | [Claude Web tour](Web-Ui-Tour) | One screenshot per step, in the order of a real session: change code, approve a command, Status, a background agent, `@` messages, queued interjections, the terminal, workflows, file comments, the project and task board, dark theme |
 |  | [Claude Web projects](Web-Projects) | Create a project in `claude web`: a coordinator splits the work into tasks for several workers in parallel; on the right, follow, approve, message, stop and review each task; projects and tasks live in local SQLite and survive a restart |
 |  | [Claude Web session config](Web-Session-Config) | Each `claude web` session picks its own plugins (mods included), MCP servers, channels and whether hooks run, without changing global settings; save combinations as profiles, pick one on the start page or for a project coordinator; the Channels dialog shows which session receives |
@@ -195,14 +195,14 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 
 本 fork 與官方 Claude Code、Codex、opencode、pi、oh-my-pi 跑同一批真實任務（辦公、研究、編碼、運維、Lean 證明，每類一短一長，另有 ssh / Kubernetes 真實環境排障；每格 3 次，2026-11-07）。命中率 = 快取讀 ÷ 全部輸入，按 token 加權。
 
-![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
-![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
+![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-light.png#gh-light-mode-only)
+![CLI 模式命中率：每個 CLI 33 次 run 的平均值與分佈](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/hit-rate-overall-dark.png#gh-dark-mode-only)
 
-![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
-![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
+![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-light.png#gh-light-mode-only)
+![每任務 token 與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/tokens-vs-hit-dark.png#gh-dark-mode-only)
 
-![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
-![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
+![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-light.png#gh-light-mode-only)
+![每任務 API 等價花費與快取命中率的散點](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/cache-benchmark/cost-vs-hit-dark.png#gh-dark-mode-only)
 
 可切換橫軸、懸停檢視明細的[互動版散點圖](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)。
 
@@ -258,7 +258,7 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 |  | [快捷鍵與 Vim 模式](Keybindings-Vim) | 自己改快捷鍵、回合中途排隊或立即插話、在輸入框裡用 Vim 的選擇和括號跳轉 |
 |  | [自定義 UI / Branding 與 Status line](Branding) | 改介面上顯示的產品名、換掉 Logo 的 ASCII 圖，用自己的腳本定製底部狀態列 |
 |  | [/diff 檢視](Diff-View) | 全屏右側 diff 面板：會話 / 未提交 / 分支三種基準、按輪次回看、把單個檔案 diff 附到下一條提示 |
-|  | [Claude Web](Web-Ui) | `claude web` 在瀏覽器裡用 Claude Code：公式、Mermaid、程式碼和 diff 按網頁渲染，上傳並預覽 PDF / Office 文件、在圖片和程式碼上直接評論，回合中途插話或立刻打斷，右側面板看狀態、agent、終端抽屜、workflow 看板和後台任務，網頁裡切換 OAuth / API key；預設只監聽本機，區域網訪問需顯式開啟 |
+|  | [Claude Web](Web-Ui) | `claude web` 在瀏覽器裡用 Claude Code：公式、Mermaid、程式碼和 diff 按網頁渲染，上傳並預覽 PDF / Office 文件、在圖片和程式碼上直接評論，回合中途插話或立刻打斷，右側面板看狀態、視覺化上下文分析（`/context` 環形構成、逐輪軌跡與瀏覽器下鑽）、agent、互動式終端、workflow 看板和後台任務，網頁裡切換 OAuth / API key；預設只監聽本機，區域網訪問需顯式開啟 |
 |  | [Claude Web 介面導覽](Web-Ui-Tour) | 按一次真實操作的順序一步一張截圖：改程式碼、確認命令、Status、後台 agent、`@` 發訊息、排隊插話、終端、workflow、檔案評論、專案與任務看板、深色外觀 |
 |  | [Claude Web 專案](Web-Projects) | 在 `claude web` 裡建專案：協調者把活拆成任務派給多個 worker 並行做，右側看每個任務的過程、批准、發訊息、停止和審閱；專案和任務存在本機 SQLite，重啟後能接著聊 |
 |  | [Claude Web 會話配置](Web-Session-Config) | 每個 `claude web` 會話單獨選外掛（含 Mod）、MCP 伺服器、channel 和是否執行 hooks，不改全域設定；常用組合存成配置方案，起始頁新建會話時選用，專案協調者也可指定；Channels 彈窗顯示哪個會話在接收訊息 |
@@ -281,4 +281,4 @@ An [interactive scatter plot](https://claude.ai/artifact/5c7HFWBN11ZAVcFHConfbm)
 
 ---
 
-本页由 [docs/features/README.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/README.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/README.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/README.md) 自动同步，请在仓库中修改。

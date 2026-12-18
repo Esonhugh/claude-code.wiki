@@ -71,7 +71,7 @@ backgrounded · 387c1190
 
 **第 2 步：看看大家在干什么。** 运行 `claude agents`：
 
-![claude agents 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/background-sessions-view.png)
+![claude agents 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/background-sessions-view.png)
 
 列表按「需要你做什么」分三组：
 
@@ -85,7 +85,7 @@ backgrounded · 387c1190
 
 **第 3 步：处理需要你的那个。** 选中 `clean-build` 按 Enter，直接进入那个会话，看到它在等什么：
 
-![打开后台会话处理权限请求](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/background-sessions-open.png)
+![打开后台会话处理权限请求](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/background-sessions-open.png)
 
 确认后按 `Ctrl+Z` 回到列表，它已经从「Needs you」移到「Working」：
 
@@ -115,11 +115,11 @@ Completed
 
 **快速回复**：按空格弹出回复框，第一行是它最新的回复，打完字按 Enter 就发给它，不用切进去：
 
-![在列表里直接回复](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/background-sessions-reply.png)
+![在列表里直接回复](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/background-sessions-reply.png)
 
 **删除要按两次**：第一次 `Ctrl+X` 会立刻停止正在运行的会话，行尾提示 `ctrl+x again to delete`，底部提示 `ctrl+x to confirm`；再按一次才真正删除。按别的键就取消。
 
-![删除前的确认状态](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/background-sessions-armed.png)
+![删除前的确认状态](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/background-sessions-armed.png)
 
 如果这个会话建了 worktree 而且里面有没提交的改动，第二次 `Ctrl+X` 不会删，而是提示 `uncommitted changes — ctrl+x again discards them`，第三次才连改动一起丢弃。
 
@@ -327,4 +327,4 @@ note: the next `claude agents` or `claude --bg` will start a new one
 
 ---
 
-本页由 [docs/features/background-sessions.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/background-sessions.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/background-sessions.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/background-sessions.md) 自动同步，请在仓库中修改。
