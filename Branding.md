@@ -49,7 +49,7 @@ Three things can be customised to your taste or your team's brand:
 
 默认显示 `EsonClaw` 和内置 Logo：
 
-![默认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/branding-default.png)
+![默认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/branding-default.png)
 
 **1. 改名字和 Logo。** `~/.claude/settings.json`：
 
@@ -83,11 +83,11 @@ printf '%s · %s · %s' "$model" "${dir##*/}" "$goal"
 
 结果：名字、Logo、状态栏都换了：
 
-![自定义后](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/branding-custom.png)
+![自定义后](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/branding-custom.png)
 
 设了 [`/goal`](Goal) 之后，状态栏跟着变成 `goal running`：
 
-![状态栏显示 goal](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/branding-statusline.png)
+![状态栏显示 goal](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/branding-statusline.png)
 
 ## 状态栏脚本能拿到什么
 
@@ -132,4 +132,4 @@ printf '%s · %s · %s' "$model" "${dir##*/}" "$goal"
 
 ---
 
-本页由 [docs/features/branding.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/branding.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/branding.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/branding.md) 自动同步，请在仓库中修改。
