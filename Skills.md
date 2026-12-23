@@ -60,13 +60,13 @@ description: Write release notes from the git log since the last tag. Use when t
 
 **2. 让会话看到它。** 新会话会自动加载；已经开着的会话输入 `/reload-skills` 重读。输入 `/` 加名字开头，补全列表里就能看到：
 
-![补全列表里的 skill](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/skills-complete.png)
+![补全列表里的 skill](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/skills-complete.png)
 
 注意别和内置命令重名（例如 `/release-notes` 是内置命令）。
 
 **3. 用 `/skills` 查看和开关 skill**，按来源分组，并显示每个的描述占多少 token。用 `↑/↓` 选中一个，按 `Enter` 或空格在四种状态间切换：
 
-![/skills 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/skills-list.png)
+![/skills 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/skills-list.png)
 
 | 状态 | 列表里显示 | 效果 |
 | --- | --- | --- |
@@ -79,15 +79,15 @@ description: Write release notes from the git log since the last tag. Use when t
 
 **4. 调用。** 你输入 `/changelog` 直接运行。Claude 自己调用项目里的 skill 时，第一次会问你是否允许；选第 2 项以后就不再问，规则 `Skill(changelog)` 写进 `.claude/settings.local.json`：
 
-![首次调用确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/skills-ask.png)
+![首次调用确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/skills-ask.png)
 
-![调用成功](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/skills-run.png)
+![调用成功](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/skills-run.png)
 
 ## 找出没用的 skill：`/skill-doctor`
 
 装的 skill 越多，每轮系统提示越长。`/skill-doctor` 列出本会话加载的 skill、各自占多少上下文、过去 7 天用了多少 token、调用次数和最近一次使用：
 
-![/skill-doctor](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/skills-doctor.png)
+![/skill-doctor](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/skills-doctor.png)
 
 从没用过的会被点名，可以在 `/skills` 里切到 off 停用，或者直接删掉。
 
@@ -141,7 +141,7 @@ Review $ARGUMENTS.
 
 ## 开发者参考
 
-- 回归测试：`bun test --no-env-file ./src/skills/loadSkillsDir.forkAgent.test.ts`；对照记录见 [fork agent 类型专项](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/mods-fork-agent-types-20261007.md)。
+- 回归测试：`bun test --no-env-file ./src/skills/loadSkillsDir.forkAgent.test.ts`；对照记录见 [fork agent 类型专项](https://github.com/Esonhugh/claude-code/blob/master/docs/research/mods-fork-agent-types-20261007.md)。
 - 仓库自带项目级 skill `.claude/skills/claude-code-feature-validation/`，用于功能验收，不随 binary 分发。
 - 官方文档：[Anthropic skills](https://code.claude.com/docs/en/skills)。
 
@@ -151,4 +151,4 @@ Review $ARGUMENTS.
 
 ---
 
-本页由 [docs/features/skills.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/skills.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/skills.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/skills.md) 自动同步，请在仓库中修改。

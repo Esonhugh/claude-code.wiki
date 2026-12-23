@@ -237,4 +237,4 @@ bun bench/cli.ts public --picks bench/public/picks-A.txt --cells fork-claude-key
 
 ---
 
-本页由 [docs/features/agent-bench.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/agent-bench.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/agent-bench.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/agent-bench.md) 自动同步，请在仓库中修改。

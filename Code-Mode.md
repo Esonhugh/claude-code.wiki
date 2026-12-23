@@ -73,7 +73,7 @@ CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
 
 **1. 一段脚本做完几步。** 问「统计一下 src 里有多少 TODO」，Claude 写的脚本先 `Grep` 再 `Glob`，两次调用合在一个 `REPL` 里完成。平时的视图里不显示 `REPL` 本身，只把脚本里的调用汇总成一行：
 
-![启动提示和一段脚本的结果](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-start.png)
+![启动提示和一段脚本的结果](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-start.png)
 
 这一轮模型实际发出的脚本：
 
@@ -85,11 +85,11 @@ hits.content + `\n(${files.numFiles} files scanned)`
 
 按 `Ctrl+O` 展开详细记录，`REPL` 显示为一行 `Code(脚本的说明) · 3 lines`，下面是脚本里每次调用各自的结果。脚本的返回值只交给 Claude，界面上不显示：
 
-![展开后的 Code 和脚本里的调用](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-expanded.png)
+![展开后的 Code 和脚本里的调用](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-expanded.png)
 
 在详细记录里再按 `Ctrl+E`，`Code` 下面显示脚本源码，再按一次收起：
 
-![按 Ctrl+E 显示脚本源码](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-source.png)
+![按 Ctrl+E 显示脚本源码](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-source.png)
 
 全屏渲染（`CLAUDE_CODE_NO_FLICKER=1`）的详细记录里 `Ctrl+E` 同样能显示和收起源码，此前全屏下按了没反应。普通会话的全屏详细记录、记录里的搜索和一次性导出到终端回滚区的记录仍不响应 `Ctrl+E`。按 `Ctrl+E` 后马上搜索，能搜到刚显示出来的源码。
 
@@ -111,7 +111,7 @@ hits.content + `\n(${files.numFiles} files scanned)`
 
 **3. 权限确认照常弹出。** 在 default 模式下，脚本里的 `Bash` 和直接调用时一样要你批准，确认框显示的是脚本里那条命令：
 
-![脚本里的 Bash 弹出权限确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-permission.png)
+![脚本里的 Bash 弹出权限确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-permission.png)
 
 选 `Yes` 后脚本继续执行；选 `No` 时脚本停下，Claude 收到一份说明哪次调用被拒绝的报告，不会在你不知情时继续往下跑。
 
@@ -124,11 +124,11 @@ hits.content + `\n(${files.numFiles} files scanned)`
 
 **4. 后台执行。** 会话以 `auto` 或 `bypassPermissions` 模式启动时，每个脚本都立即给 Claude 返回回执 `(dispatched #1)`，界面上不显示这个回执。这一轮的工具调用结束后，Claude Code 等脚本跑完，再把结果附在一个 `Poll` 结果里，在同一轮交给 Claude。下面以 `--permission-mode bypassPermissions` 启动，让 Claude 跑一个约 12 秒的构建。脚本在后台跑的时候，spinner 里显示脚本的说明，输入框下方显示 `1 background task`，按 `↓` 打开后台任务列表，可以在里面停掉脚本：
 
-![后台脚本运行时的等待](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-wait.png)
+![后台脚本运行时的等待](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-wait.png)
 
 脚本结束后，结果在同一轮送回，Claude 接着回复：
 
-![后台脚本的结果送回同一轮](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-result.png)
+![后台脚本的结果送回同一轮](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-result.png)
 
 下面是另一个跑了 40 秒的脚本结束后，模型收到的 `Poll` 结果（取自测试用假 API 记录的请求）：
 
@@ -143,7 +143,7 @@ hits.content + `\n(${files.numFiles} files scanned)`
 
 等待时按 `Esc` 会停掉后台脚本，这一轮立即结束，spinner 也随之消失。Claude 收到的「用户中断」报告等你下次说话时一起送回：
 
-![等待时按 Esc](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/code-mode-esc.png)
+![等待时按 Esc](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/code-mode-esc.png)
 
 ## 脚本里能用什么
 
@@ -209,9 +209,9 @@ MCP 工具不在 Claude 的工具列表里：系统提示列出已连接的 MCP 
 ## 说明
 
 - 画面来自实际运行（110×36），模型回复由测试用假 API 按脚本生成，不代表真实模型的输出。
-- 实施计划和设计决策见 [`docs/plan/code-mode.md`](https://github.com/Esonhugh/claude-code/blob/dev/docs/plan/code-mode.md)；和官方逐项对照的结果见 [`docs/research/code-mode-conformance-20261116.md`](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/code-mode-conformance-20261116.md)。
+- 实施计划和设计决策见 [`docs/plan/code-mode.md`](https://github.com/Esonhugh/claude-code/blob/master/docs/plan/code-mode.md)；和官方逐项对照的结果见 [`docs/research/code-mode-conformance-20261116.md`](https://github.com/Esonhugh/claude-code/blob/master/docs/research/code-mode-conformance-20261116.md)。
 - 这是实验性功能，行为跟随官方版本调整。
 
 ---
 
-本页由 [docs/features/code-mode.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/code-mode.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/code-mode.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/code-mode.md) 自动同步，请在仓库中修改。

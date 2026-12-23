@@ -56,11 +56,11 @@ claude
 
 **2. 打开 `/model`。** 网关的模型排在内置模型后面，标 `From gateway`；网关标记为 hidden 的模型会显示 `(Hidden)`：
 
-![网关模型](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/model-discovery-picker.png)
+![网关模型](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/model-discovery-picker.png)
 
 **3. 选中后回车**，之后的请求就发给这个模型，并保存为新会话的默认值：
 
-![已切换](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/model-discovery-selected.png)
+![已切换](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/model-discovery-selected.png)
 
 ## OpenAI 兼容网关
 
@@ -99,4 +99,4 @@ OpenRouter 等服务按普通 OpenAI 兼容地址使用即可，没有专门的�
 
 ---
 
-本页由 [docs/features/model-discovery.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/model-discovery.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/model-discovery.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/model-discovery.md) 自动同步，请在仓库中修改。
