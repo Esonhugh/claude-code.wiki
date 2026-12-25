@@ -74,23 +74,23 @@ send({ method: 'notifications/claude/channel', params: { content: '帮我看下 
 claude --dangerously-load-development-channels server:chat
 ```
 
-![开发频道确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-dev-confirm.png)
+![开发频道确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-dev-confirm.png)
 
 **3. 确认后进入会话**，欢迎区下方显示正在监听哪些频道：
 
-![正在监听](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-listening.png)
+![正在监听](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-listening.png)
 
 **4. 外部发来消息。** 往 `inbox.txt` 追加一行，会话里立刻出现 `← chat · alice: …`，Claude 不需要你打字就开始处理：
 
-![收到频道消息](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-message.png)
+![收到频道消息](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-message.png)
 
 **5. 远程审批。** 频道消息让 Claude 去跑 `bun test`，终端里弹出常规的审批框；与此同时，声明了审批能力的频道收到一条 `permission_request`，里面带一个 5 个字母的审批 ID（例子里频道把它写进 `outbox.txt`：`[审批请求 hoztn] Bash: Run tests`）：
 
-![审批请求](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-permission.png)
+![审批请求](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-permission.png)
 
 **6. 在「手机」上回复 `yes hoztn`**（这里是往 `inbox.txt` 追加这一行），频道把它转成 `notifications/claude/channel/permission`，终端里的审批框自动关闭，命令执行：
 
-![远程批准](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-approved.png)
+![远程批准](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-approved.png)
 
 本地按键和远程回复谁先到算谁的。普通聊天文字永远不会被当成审批，只有频道明确发出 `permission` 通知才算。
 
@@ -104,7 +104,7 @@ claude --channels plugin:telegram@claude-plugins-official
 
 多个频道用空格分隔。插件没装或不在批准名单里时，欢迎区会直接告诉你原因，不会悄悄失效：
 
-![插件未安装](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/channels-not-installed.png)
+![插件未安装](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/channels-not-installed.png)
 
 ## 命令速查
 
@@ -167,10 +167,10 @@ claude --dangerously-load-development-channels server:webhook
 
 远程工具审批只发给通过完整频道准入检查且声明 `experimental['claude/channel/permission']: {}` 的服务器；缺失或 `false` 均不启用。审批使用独立的 `permission_request` / `permission` 通知和待审批 ID，普通聊天文本不能授权；本地与远程首先完成的答复生效。发送前清理 Unicode、遮罩可识别凭据，并按顶层参数分别保留最多 3,500 个码点的预览，长值保留首尾，无法序列化的字段单独标记。SDK/print 的权限审批仍由消费者的 `canUseTool` 处理。
 
-现有 MCP SDK 要求实验能力为对象；本项目在握手前将审批能力的显式 `false` 转为缺失，保留普通频道和其他能力，使选择退出审批的服务器仍可连接。实现核对、回归和二进制验收见 [Channels 检查记录](https://github.com/Esonhugh/claude-code/blob/master/docs/research/channels-20261007.md)。
+现有 MCP SDK 要求实验能力为对象；本项目在握手前将审批能力的显式 `false` 转为缺失，保留普通频道和其他能力，使选择退出审批的服务器仍可连接。实现核对、回归和二进制验收见 [Channels 检查记录](https://github.com/Esonhugh/claude-code/blob/dev/docs/research/channels-20261007.md)。
 
 可通过 `CLAUDE_CODE_DISABLE_CHANNELS=1` 关闭全部频道，或通过 `CLAUDE_CODE_DISABLE_CHANNEL_PERMISSION_RELAY=1` 单独关闭远程审批。第三方 provider 支持和可见 CLI help 属于本项目扩展，不表示官方产品提供相同行为。
 
 ---
 
-本页由 [docs/features/channels.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/channels.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/channels.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/channels.md) 自动同步，请在仓库中修改。

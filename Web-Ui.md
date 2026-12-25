@@ -77,15 +77,15 @@ Sessions start in ~/.claude/web/workspace and run with your local credentials an
 
 **第 2 步：开始对话。** 起始页是一个大输入框，下面左边选工作目录（默认 `~/.claude/web/workspace`，也可以选临时目录（排在最前）、最近用过的目录或手填路径），右边选权限模式和模型。还没有会话时输入 `/` 也列出命令和已启用的 skill，`@` 搜索所选目录里的文件。下方列出这个目录最近的 3 个会话。第一条消息发出时才启动会话进程；在默认工作目录以外的目录第一次开会话时，页面会先问你是否信任这个目录。
 
-![起始页](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-tour-start.png)
+![起始页](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-tour-start.png)
 
 **第 3 步：确认工具调用。** 需要你确认的工具调用从输入框上方弹出，写明 Claude 想运行什么命令、在哪个目录。按 `1`–`3` 直接选，或者 `↑` `↓` 加 `Enter`；`Esc` 拒绝。选“拒绝，并告诉 Claude 怎么做”后光标回到输入框，下一句话就是给它的说明。确认结果会留在对话里（例如“已允许一次”）。当 Claude 通过 `AskUserQuestion` 提问时，输入框上方会直接展示单行紧凑选项、`Dismiss`（拒绝并把焦点交还输入框）与 `下一个`/`提交` 按钮、可横向滚动的多题标签页、选项预览与备注，以及内联自适应高度的多行“其他”自定义输入框（`Shift+Enter` 换行、`Enter` 确认或步进）；长题目、多行内容、长选项说明与无空格长链接会自动折行并在问题卡片内纵向滚动，回答后会把选择结果记在工具卡片上。
 
-![审批](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-tour-approval.png)
+![审批](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-tour-approval.png)
 
 **第 4 步：看过程和结果。** 每次工具调用是一张卡片：Read、Bash 显示路径或命令，Edit / Write 显示 diff 和增删行数，点文件路径在右侧预览这个文件。MCP 工具如果带 `ui://` 界面（MCP Apps），卡片下方直接显示这个页面，见 [MCP Apps](Mcp#mcp-apps工具自带界面)；切换浅色 / 深色时页面会通知它（`ui/notifications/host-context-changed`，带 `theme`）。回复按 Markdown 增量渲染，代码块带复制按钮；Mermaid 图按页面当前的浅色 / 深色画，切换外观时重画。顶栏是运行状态、工作目录、上下文占用（点开看明细，可以立即 `/compact`）和“导出”。右侧 Status 页签汇总这个会话的模型、权限模式、上下文、用量、目标与待办和后台任务数。
 
-![对话、工具卡片和 diff](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-tour-chat.png)
+![对话、工具卡片和 diff](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-tour-chat.png)
 
 **第 5 步：预览文件。** 点“+”上传文件、添加图片，或者直接拖进页面、粘贴截图（单个文件不超过 50 MB，每个会话共 500 MB，0 字节的空文件也能上传；5 MB 以内的图片直接作为图片发给模型）。输入 `@` 按路径搜索工作区文件并引用。消息里的文件、工具卡片里的路径都能点开预览：
 
@@ -104,27 +104,27 @@ Sessions start in ~/.claude/web/workspace and run with your local credentials an
 
 **评论文件。** 在图片、SVG、PDF、转换后的 Office 文件或浏览器画出的幻灯片上点一下，放下一个编号标记并写评论，`Enter` 发送；评论作为一条消息发给 Claude，写明文件、页码和标记位置（“pinned at 67% from the left, 55% from the top”）。文本和代码里选中几行后点“评论”，消息写明行号；渲染后的 Markdown、Word、PDF 和幻灯片引用选中的文字（PDF 与幻灯片同时写明页码）；表格可以评论单个单元格；HTML 预览多一个“源码”视图，同样能按行评论。对话里的图片点开后也能放标记。
 
-![文件预览](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-preview.png)
+![文件预览](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-preview.png)
 
 **第 6 步：命令和 skill。** 输入框里打 `/` 弹出命令和 skill 列表，按名字过滤，`↑` `↓` 选择、`Enter` 或 `Tab` 补全，`Esc` 关闭。列表来自会话自己报告的命令，只包含 `-p` 模式下能跑的；只对终端有意义的命令不列出。新增 `/branch`（创建当前对话的新分支并打开）和 `/fork`（将当前对话复制到新的后台会话中运行）。打开 **Skills** 弹窗时，来源分组（用户 / 内置 / 插件）可像目录一样折叠或展开，技能名直接展示名称而不带前导 `/`（例如直接显示 `ego-browser`）。
 
-![命令面板](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-palette.png)
+![命令面板](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-palette.png)
 
 **第 7 步：看后台 `Agent`。** 右侧 `Agent` 页签（各语言界面下均固定显示为 `Agent`）列出主会话和它派出的 subagent、workflow、team 成员，按运行中 / 已结束分组，每行有类型、描述、耗时和 tokens，运行中的可以停止。点一行看它的完整过程；底部输入框直接给它发消息：运行中的 subagent 在下一个工具间隙收到，已结束的带着原有上下文在后台恢复，运行中的 team 成员直接收到。对话里的 Agent 卡片也能点过来。
 
-![Agent 页签](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-agents.png)
+![Agent 页签](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-agents.png)
 
-![和 agent 对话](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-tour-agents.png)
+![和 agent 对话](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-tour-agents.png)
 
 **第 8 步：账号和认证。** 左下角是账号卡片（订阅账号显示名字和套餐，API key 显示“API User”）。点开依次是 认证 ›、设置、统计、快捷键、退出登录。“认证”子菜单在 Anthropic OAuth（Claude 账号）、OpenAI OAuth（ChatGPT 账号）、Anthropic API key、OpenAI API key 之间切换，打勾的是当前使用的；API key 行点“编辑”打开对话框，填 key 和可选的 Base URL（只接受 http / https），按“保存并使用”。key 和 TUI `/login` 存在同一个地方，页面上只显示末 4 位和主机名。是否已登录和 `claude auth status` 的判断一致（宿主管理的 token、`ANTHROPIC_AUTH_TOKEN`、apiKeyHelper、Bedrock、Vertex、Foundry 都算）。没有登录时对话区显示登录卡片：点按钮在新标签页登录，打不开时复制链接登录，再把授权码粘贴回来。
 
-![账号与认证](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-account.png)
+![账号与认证](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-account.png)
 
 **第 9 步：设置和统计。** “设置”有三个页签：常规（界面语言、界面名称、外观、配色、动效、工作目录、访问地址、局域网访问状态）、用量（本会话和订阅额度）、功能开关（自动压缩、Git 指引、记忆提取、agent 摘要、提示建议，写入用户设置）。界面语言、外观、配色和动效只存在这个浏览器里。外观在这个浏览器里没选过时沿用 CLI 的 `/theme`：`light` 开头的主题为浅色，`dark` 开头的为深色，`auto` 和自定义主题跟随系统；CLI 没改过主题时是默认的 `dark`，页面也显示深色，想跟随系统就在这里选“跟随系统”，或在终端 `/theme` 选 auto。配色默认 Clay。动效默认“跟随系统”，选“减少”后运行中的圆点、转圈和加载闪光停下来，和系统打开“减少动态效果”时一样。页面在 React 启动前就按保存的外观、配色和动效上色，刷新时不再先闪一下 Clay 浅色。“统计”按 7 天 / 30 天 / 全部汇总最常用模型、输出 tokens、会话数、连续使用天数，下面是按模型的每日 tokens 曲线和活跃热力图（悬停看当天数字）。
 
-![设置](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-settings.png)
+![设置](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-settings.png)
 
-![统计](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-stats.png)
+![统计](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-stats.png)
 
 ## 自定义品牌图标
 
@@ -140,11 +140,11 @@ Sessions start in ~/.claude/web/workspace and run with your local credentials an
 
 鼠标停在一行上会出现提示卡片：标题、最近修改、目录、状态、改动的文件数、ID（拿不到的字段不显示）。鼠标可以移进卡片，选中里面的文字复制。行右侧的按钮置顶 / 取消置顶。
 
-![悬停卡片](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-sidebar.png)
+![悬停卡片](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-sidebar.png)
 
 右键一行打开菜单，菜单打开时直接按字母执行：
 
-![右键菜单](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-menu.png)
+![右键菜单](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-menu.png)
 
 | 对象 | 菜单项 | 按键 | 作用 |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ Mod 画在终端里的东西在网页和桌面端也有对应位置：`AboveProm
 
 窗口窄于 1100px 时左侧栏收起成抽屉；760px 以下右侧面板也变成抽屉，从顶栏的按钮打开。
 
-![手机宽度](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-phone.png)
+![手机宽度](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-phone.png)
 
 ### 可视化上下文分析面板（`/context`）
 
@@ -201,7 +201,7 @@ Mod 画在终端里的东西在网页和桌面端也有对应位置：`AboveProm
 3. 在输入框直接发送 `/context`（普通会话与项目协调者会话均原生拦截并切到右侧 **上下文** 页签）；
 4. 点击右侧标签栏 `+` 选择 **上下文**。
 
-![顶栏浮层与右侧 Status 页签中的“可视化分析占用”入口](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-context-buttons.png)
+![顶栏浮层与右侧 Status 页签中的“可视化分析占用”入口](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-context-buttons.png)
 
 右侧 **上下文** 页签默认以单列紧凑卡片排布，点击右上角 `⤢` 可展开为 **1120px 双栏宽屏仪表盘**，完整展示五大分析视图：
 
@@ -211,17 +211,17 @@ Mod 画在终端里的东西在网页和桌面端也有对应位置：`AboveProm
 - **当前上下文窗口与工具占用排行**：对比估算总占用与最近一次 API 真实输入 tokens，使用带 `45°` 斜纹自动压缩缓冲区的水平堆叠条展示剩余空间，并按单色阶横条列出最占上下文的工具（区分入参 / 结果 tokens）。
 - **上下文浏览器（逐项下钻）**：顶部展示下一次请求 DNA 占比条与即时搜索框（输入关键词自动过滤并展开匹配项），下方手风琴逐项列出系统提示词分段、`CLAUDE.md` 与记忆文件、每个内置工具与 MCP 工具（标注所属 Server 与“已加载 / 按需延迟”状态）、各 Skill / Agent 以及对话消息分项。
 
-![上下文宽屏仪表盘：统计总览、Token 构成环形图与逐轮演进轨迹（浅色）](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-context-dashboard-light.png#gh-light-mode-only)
-![上下文宽屏仪表盘：统计总览、Token 构成环形图与逐轮演进轨迹（深色）](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-context-dashboard-dark.png#gh-dark-mode-only)
+![上下文宽屏仪表盘：统计总览、Token 构成环形图与逐轮演进轨迹（浅色）](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-context-dashboard-light.png#gh-light-mode-only)
+![上下文宽屏仪表盘：统计总览、Token 构成环形图与逐轮演进轨迹（深色）](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-context-dashboard-dark.png#gh-dark-mode-only)
 
-![上下文宽屏仪表盘：当前上下文窗口、工具占用排行与上下文浏览器逐项下钻（浅色）](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-context-browser-light.png#gh-light-mode-only)
-![上下文宽屏仪表盘：当前上下文窗口、工具占用排行与上下文浏览器逐项下钻（深色）](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-context-browser-dark.png#gh-dark-mode-only)
+![上下文宽屏仪表盘：当前上下文窗口、工具占用排行与上下文浏览器逐项下钻（浅色）](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-context-browser-light.png#gh-light-mode-only)
+![上下文宽屏仪表盘：当前上下文窗口、工具占用排行与上下文浏览器逐项下钻（深色）](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-context-browser-dark.png#gh-dark-mode-only)
 
 ## 操作表
 
 快捷键随时可以按 `?` 查看（macOS 上 Ctrl 换成 ⌘）：
 
-![快捷键](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/web-ui-keys.png)
+![快捷键](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/web-ui-keys.png)
 
 | 位置 | 按键 | 作用 |
 | --- | --- | --- |
@@ -338,10 +338,10 @@ Ctrl+C 或 SIGTERM 会停止服务、结束所有会话并删除 `~/.claude/web.
 - 设置的用量页没有首 token 延迟和重试次数。
 - macOS 上 API key 存进登录钥匙串，所以 e2e 在 macOS 上跳过账号用例。
 
-完整设计见 [设计文档](https://github.com/Esonhugh/claude-code/blob/master/docs/design/claude-web.md)，交互原型在 [`docs/design/claude-web-demo.html`](https://github.com/Esonhugh/claude-code/blob/master/docs/design/claude-web-demo.html)（下载后用浏览器打开，数据都是示例）。
+完整设计见 [设计文档](https://github.com/Esonhugh/claude-code/blob/dev/docs/design/claude-web.md)，交互原型在 [`docs/design/claude-web-demo.html`](https://github.com/Esonhugh/claude-code/blob/dev/docs/design/claude-web-demo.html)（下载后用浏览器打开，数据都是示例）。
 
 截图来自 `make build` 产出的 `./built-claude`，在 1440×900（手机图为 390×844）的 Chromium（Playwright）里实际操作得到，HOME 是临时目录；模型请求打到本地脚本化的假 Messages API（同 `src/web/web.binary.test.ts`），所以画面里的回复不代表真实模型输出，临时目录路径保留原样。
 
 ---
 
-本页由 [docs/features/web-ui.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/web-ui.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/web-ui.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/web-ui.md) 自动同步，请在仓库中修改。

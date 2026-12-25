@@ -49,7 +49,7 @@ Claude 每次要改檔案、跑命令、訪問網路之前，都會判斷要不�
 
 没有规则覆盖的操作会弹出确认框，并显示要改的内容：
 
-![权限确认框](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/permissions-prompt.png)
+![权限确认框](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/permissions-prompt.png)
 
 | 选项 | 效果 |
 | --- | --- |
@@ -121,7 +121,7 @@ Claude 每次要改檔案、跑命令、訪問網路之前，都會判斷要不�
 
 不想手改 JSON 时用 `/permissions`。`←/→` 切换分页：最近被拒绝的、Allow、Ask、Deny、自动模式规则、工作区目录：
 
-![/permissions 界面](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/permissions-dialog.png)
+![/permissions 界面](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/permissions-dialog.png)
 
 选 `Add a new rule…`，输入规则后选择保存位置：
 
@@ -176,7 +176,7 @@ Claude 每次要改檔案、跑命令、訪問網路之前，都會判斷要不�
 
 确认框里会注明原因：
 
-![受保护路径仍会询问](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/permissions-protected.png)
+![受保护路径仍会询问](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/permissions-protected.png)
 
 读取 UNC 网络路径（`//host/share`、`\\host\share`）也总是要人工确认。Bypass 模式下受保护路径不再询问，但灾难性删除仍要确认。
 
@@ -262,4 +262,4 @@ Permission for this tool use was denied. It requires approval, and this session 
 
 ---
 
-本页由 [docs/features/permissions.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/permissions.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/permissions.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/permissions.md) 自动同步，请在仓库中修改。

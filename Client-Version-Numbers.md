@@ -74,4 +74,4 @@ Claude Code 發出的請求會在 `User-Agent` 等請求標頭裡帶上客戶端
 
 ---
 
-本页由 [docs/features/client-version-numbers.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/client-version-numbers.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/client-version-numbers.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/client-version-numbers.md) 自动同步，请在仓库中修改。

@@ -37,7 +37,7 @@ Separately there is an **OpenTelemetry (OTel)** export for sending usage data to
 
 `/feedback`（别名 `/bug`）已删除，输入后显示 `Unknown command: /feedback`，打开下面的遥测变量也一样：
 
-![/feedback 已删除](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/telemetry-feedback-off.png)
+![/feedback 已删除](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/telemetry-feedback-off.png)
 
 会话中的满意度问卷、记忆问卷、压缩后问卷、对话记录分享提示和挫败感检测也一并删除，不会弹出，也不会上传对话记录。宿主应用（SDK、IDE 扩展）发来的 `submit_feedback` 请求会收到 `Feedback is not available in this build`。
 
@@ -127,4 +127,4 @@ claude reset-identity             # 确认后重置；加 -y 跳过确认
 
 ---
 
-本页由 [docs/features/telemetry.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/telemetry.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/telemetry.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/telemetry.md) 自动同步，请在仓库中修改。

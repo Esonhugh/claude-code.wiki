@@ -69,7 +69,7 @@ echo '{"type":"stdio","command":"echo"}' | claude mcp add-json -s user x -
 
 **2. 批准。** 项目里的 server 可能执行任意代码，所以第一次打开时会问你是否启用：
 
-![批准项目 MCP server](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-approve.png)
+![批准项目 MCP server](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-approve.png)
 
 | 选项 | 效果 |
 | --- | --- |
@@ -81,19 +81,19 @@ echo '{"type":"stdio","command":"echo"}' | claude mcp add-json -s user x -
 
 **3. 用 `/mcp` 看状态。** 列出所有 server 和连接状态；配置里有问题的条目会在上方列出原因（这里故意放了一条类型写错的 `broken`，它被跳过，不影响 `weather`）：
 
-![/mcp 列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-panel.png)
+![/mcp 列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-panel.png)
 
 **4. 选中一个 server 按 `Enter`** 看详情，可以查看工具、重连、停用：
 
-![server 详情](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-detail.png)
+![server 详情](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-detail.png)
 
-![工具列表](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-tools.png)
+![工具列表](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-tools.png)
 
 **5. Claude 调用 MCP 工具时**，和其他工具一样先问你。选第 2 项以后这个工具不再询问：
 
-![调用前确认](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-ask.png)
+![调用前确认](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-ask.png)
 
-![调用结果](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-call.png)
+![调用结果](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-call.png)
 
 ## 远程 server 与登录
 
@@ -190,7 +190,7 @@ Location: /tmp/claude-0/mcpw/.mcp.json
 
 有些 MCP server 的工具会在 `_meta.ui.resourceUri` 里指向一个 `ui://` 页面（MCP Apps，SEP-1865）。`claude web` 会把这个页面显示在工具卡片下方：
 
-![claude web 显示 MCP App](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/mcp-apps-web.png)
+![claude web 显示 MCP App](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/mcp-apps-web.png)
 
 - 页面跑在沙箱 frame 里，origin 是不透明的，读不到网页的登录状态，也调不了网页的 API。默认不能联网，只有 server 在资源的 `_meta.ui.csp` 里声明过的域名可以连。
 - 页面能收到工具的输入和结果，能读同一个 server 的 `ui://` 资源，也能调用同一个 server 的工具。只给页面用的工具（`visibility: ["app"]`）和只读工具直接执行，其他工具要你先确认。
@@ -214,4 +214,4 @@ Location: /tmp/claude-0/mcpw/.mcp.json
 
 ---
 
-本页由 [docs/features/mcp.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/mcp.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/mcp.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/mcp.md) 自动同步，请在仓库中修改。

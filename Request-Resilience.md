@@ -60,7 +60,7 @@ claude --fallback-model sonnet,haiku
 
 **2. 正常使用。** 当主模型**连续 3 次**返回 529（过载），Claude Code 自动换到链上的下一个模型，对话里会说明换了谁：
 
-![自动切换到备用模型](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/request-resilience-fallback.png)
+![自动切换到备用模型](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/request-resilience-fallback.png)
 
 **3. 下一轮自动换回。** 你下一次输入时会重新从主模型开始尝试，不会一直停留在备用模型上。
 
@@ -129,4 +129,4 @@ CLAUDE_CODE_RETRY_WATCHDOG=1 claude -p "..."
 
 ---
 
-本页由 [docs/features/request-resilience.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/request-resilience.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/request-resilience.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/request-resilience.md) 自动同步，请在仓库中修改。

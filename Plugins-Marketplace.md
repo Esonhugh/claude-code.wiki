@@ -70,15 +70,15 @@ team-tools/
 /plugin marketplace add ./team-tools
 ```
 
-![添加 marketplace](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-add.png)
+![添加 marketplace](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-add.png)
 
 **3. 浏览并搜索。** 输入 `/plugin`，在 Discover 分页直接打字搜索：
 
-![Discover 搜索](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-discover.png)
+![Discover 搜索](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-discover.png)
 
 **4. 选中后按 `Enter` 看详情，选择安装范围：**
 
-![安装范围](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-details.png)
+![安装范围](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-details.png)
 
 | 范围 | 写到哪里 | 适合 |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ team-tools/
 
 **5. 立即生效。** 在 `/plugin` 里安装、启用 / 停用、卸载、改设置或增删 marketplace 之后，关闭菜单时会自动执行 `/reload-plugins`，不用重启；菜单里什么都没改就关闭则不 reload。Claude 正在回复时关闭菜单，`/reload-plugins` 会排队到这次回复结束再执行，并提示 `Plugin changes apply when the current response finishes (/reload-plugins is queued).`。用命令行 `claude plugin install` 装的插件，在已打开的会话里手动运行一次 `/reload-plugins`。它会报告重新加载了多少命令、skill、agent、hook 和 MCP / LSP，新命令马上能用：
 
-![reload 后可用](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-reload.png)
+![reload 后可用](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-reload.png)
 
 ## 管理已安装的插件
 
@@ -96,11 +96,11 @@ team-tools/
 
 - **Installed**：按 user / project / local / favorite / 内置分组，`Space` 启用或停用，`Enter` 看详情（可以「Add to favorites」收藏，收藏的插件单独置顶成一组）。切换不会马上生效，底部提示 `Changes apply when you close this menu`：
 
-![Installed](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-installed.png)
+![Installed](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-installed.png)
 
 - **Marketplaces**：查看已添加的市场，`u` 立即更新，`r` 删除：
 
-![Marketplaces](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/plugins-marketplace-markets.png)
+![Marketplaces](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/plugins-marketplace-markets.png)
 
 - **Errors**：加载失败的插件和原因。对某条插件错误按 `Enter` 会先问 `Uninstall <name>?`（`Uninstalling this plugin clears its error.`），选项是 `Yes, uninstall` 和 `No, cancel`，默认停在 No，按 `Esc` 也是取消。
 
@@ -313,4 +313,4 @@ claude --plugin-url https://example.com/my-plugin.zip   # 下载 zip，只对本
 
 ---
 
-本页由 [docs/features/plugins-marketplace.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/plugins-marketplace.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/plugins-marketplace.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/plugins-marketplace.md) 自动同步，请在仓库中修改。

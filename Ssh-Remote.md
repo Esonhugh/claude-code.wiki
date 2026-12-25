@@ -58,7 +58,7 @@ claude --model gateway-model ssh managed-config-id /srv/project
 
 连上后欢迎画面的目录后面写着 `in <主机>`。之后就像本地一样使用，工具都在远端执行：
 
-![远端执行](https://github.com/Esonhugh/claude-code/raw/master/docs/features/images/ssh-remote-run.png)
+![远端执行](https://github.com/Esonhugh/claude-code/raw/dev/docs/features/images/ssh-remote-run.png)
 
 `@` 补全的是**远端**的文件：
 
@@ -180,4 +180,4 @@ SSH Remote 当前只支持 interactive TUI。`!command` 在远端 cwd 直接执�
 
 ---
 
-本页由 [docs/features/ssh-remote.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/ssh-remote.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/ssh-remote.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/ssh-remote.md) 自动同步，请在仓库中修改。

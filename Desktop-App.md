@@ -138,8 +138,8 @@ CLAUDE_DESKTOP_SIDECAR=../built-claude bun run start
 - 下载和打印没有在桌面应用里专门验证过。
 - Windows 上结束应用时，会话的子进程可能残留。
 
-源码和更多构建说明见 [`desktop/README.md`](https://github.com/Esonhugh/claude-code/blob/master/desktop/README.md)。
+源码和更多构建说明见 [`desktop/README.md`](https://github.com/Esonhugh/claude-code/blob/dev/desktop/README.md)。
 
 ---
 
-本页由 [docs/features/desktop-app.md](https://github.com/Esonhugh/claude-code/blob/master/docs/features/desktop-app.md) 自动同步，请在仓库中修改。
+本页由 [docs/features/desktop-app.md](https://github.com/Esonhugh/claude-code/blob/dev/docs/features/desktop-app.md) 自动同步，请在仓库中修改。
